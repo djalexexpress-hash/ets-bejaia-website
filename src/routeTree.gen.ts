@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActualiteRouteImport } from './routes/actualite'
+import { Route as AppelsDoffresRouteImport } from './routes/appels-doffres'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as GalerieRouteImport } from './routes/galerie'
+import { Route as HorairesRouteImport } from './routes/horaires'
+import { Route as ItinerairesRouteImport } from './routes/itineraires'
+import { Route as NosServicesRouteImport } from './routes/nos-services'
+import { Route as NotreReseauRouteImport } from './routes/notre-reseau'
+import { Route as PresentationRouteImport } from './routes/presentation'
+import { Route as TarifsActivitesAnnexesRouteImport } from './routes/tarifs-activites-annexes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActualiteRoute = ActualiteRouteImport.update({
+  id: '/actualite',
+  path: '/actualite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppelsDoffresRoute = AppelsDoffresRouteImport.update({
+  id: '/appels-doffres',
+  path: '/appels-doffres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalerieRoute = GalerieRouteImport.update({
+  id: '/galerie',
+  path: '/galerie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HorairesRoute = HorairesRouteImport.update({
+  id: '/horaires',
+  path: '/horaires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ItinerairesRoute = ItinerairesRouteImport.update({
+  id: '/itineraires',
+  path: '/itineraires',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosServicesRoute = NosServicesRouteImport.update({
+  id: '/nos-services',
+  path: '/nos-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotreReseauRoute = NotreReseauRouteImport.update({
+  id: '/notre-reseau',
+  path: '/notre-reseau',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresentationRoute = PresentationRouteImport.update({
+  id: '/presentation',
+  path: '/presentation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TarifsActivitesAnnexesRoute = TarifsActivitesAnnexesRouteImport.update({
+  id: '/tarifs-activites-annexes',
+  path: '/tarifs-activites-annexes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/actualite': typeof ActualiteRoute
+  '/appels-doffres': typeof AppelsDoffresRoute
+  '/contact': typeof ContactRoute
+  '/galerie': typeof GalerieRoute
+  '/horaires': typeof HorairesRoute
+  '/itineraires': typeof ItinerairesRoute
+  '/nos-services': typeof NosServicesRoute
+  '/notre-reseau': typeof NotreReseauRoute
+  '/presentation': typeof PresentationRoute
+  '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/actualite': typeof ActualiteRoute
+  '/appels-doffres': typeof AppelsDoffresRoute
+  '/contact': typeof ContactRoute
+  '/galerie': typeof GalerieRoute
+  '/horaires': typeof HorairesRoute
+  '/itineraires': typeof ItinerairesRoute
+  '/nos-services': typeof NosServicesRoute
+  '/notre-reseau': typeof NotreReseauRoute
+  '/presentation': typeof PresentationRoute
+  '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/actualite': typeof ActualiteRoute
+  '/appels-doffres': typeof AppelsDoffresRoute
+  '/contact': typeof ContactRoute
+  '/galerie': typeof GalerieRoute
+  '/horaires': typeof HorairesRoute
+  '/itineraires': typeof ItinerairesRoute
+  '/nos-services': typeof NosServicesRoute
+  '/notre-reseau': typeof NotreReseauRoute
+  '/presentation': typeof PresentationRoute
+  '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/actualite'
+    | '/appels-doffres'
+    | '/contact'
+    | '/galerie'
+    | '/horaires'
+    | '/itineraires'
+    | '/nos-services'
+    | '/notre-reseau'
+    | '/presentation'
+    | '/tarifs-activites-annexes'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/actualite'
+    | '/appels-doffres'
+    | '/contact'
+    | '/galerie'
+    | '/horaires'
+    | '/itineraires'
+    | '/nos-services'
+    | '/notre-reseau'
+    | '/presentation'
+    | '/tarifs-activites-annexes'
+  id:
+    | '__root__'
+    | '/'
+    | '/actualite'
+    | '/appels-doffres'
+    | '/contact'
+    | '/galerie'
+    | '/horaires'
+    | '/itineraires'
+    | '/nos-services'
+    | '/notre-reseau'
+    | '/presentation'
+    | '/tarifs-activites-annexes'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ActualiteRoute: typeof ActualiteRoute
+  AppelsDoffresRoute: typeof AppelsDoffresRoute
+  ContactRoute: typeof ContactRoute
+  GalerieRoute: typeof GalerieRoute
+  HorairesRoute: typeof HorairesRoute
+  ItinerairesRoute: typeof ItinerairesRoute
+  NosServicesRoute: typeof NosServicesRoute
+  NotreReseauRoute: typeof NotreReseauRoute
+  PresentationRoute: typeof PresentationRoute
+  TarifsActivitesAnnexesRoute: typeof TarifsActivitesAnnexesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/actualite': {
+      id: '/actualite'
+      path: '/actualite'
+      fullPath: '/actualite'
+      preLoaderRoute: typeof ActualiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/appels-doffres': {
+      id: '/appels-doffres'
+      path: '/appels-doffres'
+      fullPath: '/appels-doffres'
+      preLoaderRoute: typeof AppelsDoffresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galerie': {
+      id: '/galerie'
+      path: '/galerie'
+      fullPath: '/galerie'
+      preLoaderRoute: typeof GalerieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/horaires': {
+      id: '/horaires'
+      path: '/horaires'
+      fullPath: '/horaires'
+      preLoaderRoute: typeof HorairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/itineraires': {
+      id: '/itineraires'
+      path: '/itineraires'
+      fullPath: '/itineraires'
+      preLoaderRoute: typeof ItinerairesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nos-services': {
+      id: '/nos-services'
+      path: '/nos-services'
+      fullPath: '/nos-services'
+      preLoaderRoute: typeof NosServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notre-reseau': {
+      id: '/notre-reseau'
+      path: '/notre-reseau'
+      fullPath: '/notre-reseau'
+      preLoaderRoute: typeof NotreReseauRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presentation': {
+      id: '/presentation'
+      path: '/presentation'
+      fullPath: '/presentation'
+      preLoaderRoute: typeof PresentationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tarifs-activites-annexes': {
+      id: '/tarifs-activites-annexes'
+      path: '/tarifs-activites-annexes'
+      fullPath: '/tarifs-activites-annexes'
+      preLoaderRoute: typeof TarifsActivitesAnnexesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ActualiteRoute: ActualiteRoute,
+  AppelsDoffresRoute: AppelsDoffresRoute,
+  ContactRoute: ContactRoute,
+  GalerieRoute: GalerieRoute,
+  HorairesRoute: HorairesRoute,
+  ItinerairesRoute: ItinerairesRoute,
+  NosServicesRoute: NosServicesRoute,
+  NotreReseauRoute: NotreReseauRoute,
+  PresentationRoute: PresentationRoute,
+  TarifsActivitesAnnexesRoute: TarifsActivitesAnnexesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
