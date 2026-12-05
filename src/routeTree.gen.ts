@@ -10,20 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as ActualiteRouteImport } from './routes/actualite'
 import { Route as AppelsDoffresRouteImport } from './routes/appels-doffres'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EmploiRouteImport } from './routes/emploi'
 import { Route as GalerieRouteImport } from './routes/galerie'
 import { Route as HorairesRouteImport } from './routes/horaires'
 import { Route as ItinerairesRouteImport } from './routes/itineraires'
 import { Route as NosServicesRouteImport } from './routes/nos-services'
 import { Route as NotreReseauRouteImport } from './routes/notre-reseau'
 import { Route as PresentationRouteImport } from './routes/presentation'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TarifsActivitesAnnexesRouteImport } from './routes/tarifs-activites-annexes'
+import { Route as AuthenticatedEspaceEmployeRouteImport } from './routes/_authenticated/espace-employe'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ActualiteRoute = ActualiteRouteImport.update({
@@ -36,9 +45,19 @@ const AppelsDoffresRoute = AppelsDoffresRouteImport.update({
   path: '/appels-doffres',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmploiRoute = EmploiRouteImport.update({
+  id: '/emploi',
+  path: '/emploi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalerieRoute = GalerieRouteImport.update({
@@ -71,51 +90,75 @@ const PresentationRoute = PresentationRouteImport.update({
   path: '/presentation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TarifsActivitesAnnexesRoute = TarifsActivitesAnnexesRouteImport.update({
   id: '/tarifs-activites-annexes',
   path: '/tarifs-activites-annexes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedEspaceEmployeRoute =
+  AuthenticatedEspaceEmployeRouteImport.update({
+    id: '/espace-employe',
+    path: '/espace-employe',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/actualite': typeof ActualiteRoute
   '/appels-doffres': typeof AppelsDoffresRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/emploi': typeof EmploiRoute
   '/galerie': typeof GalerieRoute
   '/horaires': typeof HorairesRoute
   '/itineraires': typeof ItinerairesRoute
   '/nos-services': typeof NosServicesRoute
   '/notre-reseau': typeof NotreReseauRoute
   '/presentation': typeof PresentationRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
+  '/espace-employe': typeof AuthenticatedEspaceEmployeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/actualite': typeof ActualiteRoute
   '/appels-doffres': typeof AppelsDoffresRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/emploi': typeof EmploiRoute
   '/galerie': typeof GalerieRoute
   '/horaires': typeof HorairesRoute
   '/itineraires': typeof ItinerairesRoute
   '/nos-services': typeof NosServicesRoute
   '/notre-reseau': typeof NotreReseauRoute
   '/presentation': typeof PresentationRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
+  '/espace-employe': typeof AuthenticatedEspaceEmployeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/actualite': typeof ActualiteRoute
   '/appels-doffres': typeof AppelsDoffresRoute
+  '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/emploi': typeof EmploiRoute
   '/galerie': typeof GalerieRoute
   '/horaires': typeof HorairesRoute
   '/itineraires': typeof ItinerairesRoute
   '/nos-services': typeof NosServicesRoute
   '/notre-reseau': typeof NotreReseauRoute
   '/presentation': typeof PresentationRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
+  '/_authenticated/espace-employe': typeof AuthenticatedEspaceEmployeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -123,53 +166,70 @@ export interface FileRouteTypes {
     | '/'
     | '/actualite'
     | '/appels-doffres'
+    | '/auth'
     | '/contact'
+    | '/emploi'
     | '/galerie'
     | '/horaires'
     | '/itineraires'
     | '/nos-services'
     | '/notre-reseau'
     | '/presentation'
+    | '/reset-password'
     | '/tarifs-activites-annexes'
+    | '/espace-employe'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/actualite'
     | '/appels-doffres'
+    | '/auth'
     | '/contact'
+    | '/emploi'
     | '/galerie'
     | '/horaires'
     | '/itineraires'
     | '/nos-services'
     | '/notre-reseau'
     | '/presentation'
+    | '/reset-password'
     | '/tarifs-activites-annexes'
+    | '/espace-employe'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/actualite'
     | '/appels-doffres'
+    | '/auth'
     | '/contact'
+    | '/emploi'
     | '/galerie'
     | '/horaires'
     | '/itineraires'
     | '/nos-services'
     | '/notre-reseau'
     | '/presentation'
+    | '/reset-password'
     | '/tarifs-activites-annexes'
+    | '/_authenticated/espace-employe'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   ActualiteRoute: typeof ActualiteRoute
   AppelsDoffresRoute: typeof AppelsDoffresRoute
+  AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
+  EmploiRoute: typeof EmploiRoute
   GalerieRoute: typeof GalerieRoute
   HorairesRoute: typeof HorairesRoute
   ItinerairesRoute: typeof ItinerairesRoute
   NosServicesRoute: typeof NosServicesRoute
   NotreReseauRoute: typeof NotreReseauRoute
   PresentationRoute: typeof PresentationRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   TarifsActivitesAnnexesRoute: typeof TarifsActivitesAnnexesRoute
 }
 
@@ -180,6 +240,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/actualite': {
@@ -196,11 +263,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppelsDoffresRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/emploi': {
+      id: '/emploi'
+      path: '/emploi'
+      fullPath: '/emploi'
+      preLoaderRoute: typeof EmploiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/galerie': {
@@ -245,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PresentationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tarifs-activites-annexes': {
       id: '/tarifs-activites-annexes'
       path: '/tarifs-activites-annexes'
@@ -252,20 +340,42 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TarifsActivitesAnnexesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/espace-employe': {
+      id: '/_authenticated/espace-employe'
+      path: '/espace-employe'
+      fullPath: '/espace-employe'
+      preLoaderRoute: typeof AuthenticatedEspaceEmployeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedEspaceEmployeRoute: typeof AuthenticatedEspaceEmployeRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedEspaceEmployeRoute: AuthenticatedEspaceEmployeRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   ActualiteRoute: ActualiteRoute,
   AppelsDoffresRoute: AppelsDoffresRoute,
+  AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
+  EmploiRoute: EmploiRoute,
   GalerieRoute: GalerieRoute,
   HorairesRoute: HorairesRoute,
   ItinerairesRoute: ItinerairesRoute,
   NosServicesRoute: NosServicesRoute,
   NotreReseauRoute: NotreReseauRoute,
   PresentationRoute: PresentationRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   TarifsActivitesAnnexesRoute: TarifsActivitesAnnexesRoute,
 }
 export const routeTree = rootRouteImport
