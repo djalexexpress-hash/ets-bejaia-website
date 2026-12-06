@@ -11,7 +11,7 @@ import {
   Megaphone,
   ParkingSquare,
   Route as RouteIcon,
-  Users,
+  Repeat,
 } from "lucide-react";
 import {
   HERO_SLIDES,
@@ -21,6 +21,7 @@ import {
   TRANSIT_LINES,
 } from "@/data/site-content";
 import { useLanguage } from "@/components/LanguageContext";
+import { NETWORK } from "@/data/transit-lines";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,7 +55,7 @@ function ServiceIcon({ icon }: { icon: (typeof SERVICES_LIST)[number]["icon"] })
 function Index() {
   const { t } = useLanguage();
   const [slideIdx, setSlideIdx] = useState(0);
-  const [selectedLineId, setSelectedLineId] = useState(TRANSIT_LINES[0]?.id ?? "ligne-1");
+  const [selectedLineId, setSelectedLineId] = useState(TRANSIT_LINES[0]?.id ?? "lalla-ouda");
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -257,8 +258,8 @@ function Index() {
             </h2>
             <p className="mt-4 max-w-2xl text-base text-muted-foreground">
               {t(
-                "Actuellement, l'entreprise dispose d'une flotte de 34 bus en service pour assurer un service permanent à ses clients répartis sur 5 lignes.",
-                "Currently, the company operates a fleet of 34 active buses providing continuous daily service across 5 lines."
+                `Actuellement, l'entreprise dispose d'une flotte de ${NETWORK.buses} bus en service pour assurer un service permanent à ses clients répartis sur ${NETWORK.lines} lignes.`,
+                `Currently, the company operates a fleet of ${NETWORK.buses} active buses providing continuous daily service across ${NETWORK.lines} lines.`
               )}
             </p>
           </div>
@@ -292,7 +293,7 @@ function Index() {
                   : "border border-border bg-surface text-primary hover:bg-accent"
               }`}
             >
-              {line.code}
+              {t(line.nameFr, line.nameEn)}
             </button>
           ))}
         </div>
@@ -331,7 +332,7 @@ function Index() {
                     {t("Fréquence", "Frequency")}
                   </span>
                   <strong className="font-display text-base text-primary">
-                    {activeLine.frequency}
+                    {t(activeLine.frequency, "To be confirmed")}
                   </strong>
                 </div>
               </div>
@@ -359,26 +360,19 @@ function Index() {
             <div className="flex flex-col justify-between rounded-xl border border-dashed border-azure/40 bg-surface p-6 lg:col-span-5">
               <div className="flex items-start gap-3">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-azure text-azure-foreground">
-                  <Users className="h-5 w-5" />
+                  <Repeat className="h-5 w-5" />
                 </div>
                 <div>
                   <h4 className="font-display text-base font-bold text-primary">
-                    {t("Carte du réseau", "Network map")}
+                    {t("Correspondance", "Connection")}
                   </h4>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {t(
-                      "Emplacement prêt pour votre carte officielle du plan de lignes.",
-                      "Slot ready for your official transit network map image."
-                    )}
+                  <p className="mt-1 text-lg font-semibold text-foreground">
+                    {t(activeLine.correspondenceFr, activeLine.correspondenceEn)}
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {t("Point de correspondance indiqué pour cette ligne.", "Connection point indicated for this line.")}
                   </p>
                 </div>
-              </div>
-              <div className="mt-5 overflow-hidden rounded-lg border border-border">
-                <img
-                  src={SITE_BRAND.yutongBusUrl}
-                  alt={t("Aperçu du réseau de lignes", "Network lines preview")}
-                  className="h-36 w-full object-cover"
-                />
               </div>
             </div>
           </div>

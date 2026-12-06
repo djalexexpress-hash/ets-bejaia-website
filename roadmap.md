@@ -9,5 +9,6 @@
 - [ ] Ajouter la connexion des membres et la validation des comptes employés
 - [ ] Ajouter les demandes de certificat de travail et de congé avec suivi du statut
 - [ ] Ajouter la gestion RH des candidatures, comptes et demandes
+- [ ] Examiner et intégrer les fichiers `transit-lines.ts` et `route-index.tsx` fournis par l'utilisateur
 - [ ] Vérifier les parcours public, employé et RH puis enregistrer les changements
 - [ ] Demander les prochaines photos à l'utilisateur (plan du réseau, photos pour services/galerie/actualités)

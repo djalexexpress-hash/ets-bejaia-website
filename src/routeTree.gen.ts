@@ -24,6 +24,7 @@ import { Route as NotreReseauRouteImport } from './routes/notre-reseau'
 import { Route as PresentationRouteImport } from './routes/presentation'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TarifsActivitesAnnexesRouteImport } from './routes/tarifs-activites-annexes'
+import { Route as AuthenticatedAdministrationRhRouteImport } from './routes/_authenticated/administration-rh'
 import { Route as AuthenticatedEspaceEmployeRouteImport } from './routes/_authenticated/espace-employe'
 
 const IndexRoute = IndexRouteImport.update({
@@ -100,6 +101,12 @@ const TarifsActivitesAnnexesRoute = TarifsActivitesAnnexesRouteImport.update({
   path: '/tarifs-activites-annexes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdministrationRhRoute =
+  AuthenticatedAdministrationRhRouteImport.update({
+    id: '/administration-rh',
+    path: '/administration-rh',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedEspaceEmployeRoute =
   AuthenticatedEspaceEmployeRouteImport.update({
     id: '/espace-employe',
@@ -122,6 +129,7 @@ export interface FileRoutesByFullPath {
   '/presentation': typeof PresentationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
+  '/administration-rh': typeof AuthenticatedAdministrationRhRoute
   '/espace-employe': typeof AuthenticatedEspaceEmployeRoute
 }
 export interface FileRoutesByTo {
@@ -139,6 +147,7 @@ export interface FileRoutesByTo {
   '/presentation': typeof PresentationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
+  '/administration-rh': typeof AuthenticatedAdministrationRhRoute
   '/espace-employe': typeof AuthenticatedEspaceEmployeRoute
 }
 export interface FileRoutesById {
@@ -158,6 +167,7 @@ export interface FileRoutesById {
   '/presentation': typeof PresentationRoute
   '/reset-password': typeof ResetPasswordRoute
   '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
+  '/_authenticated/administration-rh': typeof AuthenticatedAdministrationRhRoute
   '/_authenticated/espace-employe': typeof AuthenticatedEspaceEmployeRoute
 }
 export interface FileRouteTypes {
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/presentation'
     | '/reset-password'
     | '/tarifs-activites-annexes'
+    | '/administration-rh'
     | '/espace-employe'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/presentation'
     | '/reset-password'
     | '/tarifs-activites-annexes'
+    | '/administration-rh'
     | '/espace-employe'
   id:
     | '__root__'
@@ -212,6 +224,7 @@ export interface FileRouteTypes {
     | '/presentation'
     | '/reset-password'
     | '/tarifs-activites-annexes'
+    | '/_authenticated/administration-rh'
     | '/_authenticated/espace-employe'
   fileRoutesById: FileRoutesById
 }
@@ -340,6 +353,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TarifsActivitesAnnexesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/administration-rh': {
+      id: '/_authenticated/administration-rh'
+      path: '/administration-rh'
+      fullPath: '/administration-rh'
+      preLoaderRoute: typeof AuthenticatedAdministrationRhRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/espace-employe': {
       id: '/_authenticated/espace-employe'
       path: '/espace-employe'
@@ -351,10 +371,12 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdministrationRhRoute: typeof AuthenticatedAdministrationRhRoute
   AuthenticatedEspaceEmployeRoute: typeof AuthenticatedEspaceEmployeRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdministrationRhRoute: AuthenticatedAdministrationRhRoute,
   AuthenticatedEspaceEmployeRoute: AuthenticatedEspaceEmployeRoute,
 }
 

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Bus, ChevronDown, Globe, Menu, X } from "lucide-react";
+import { Bus, ChevronDown, Globe, LogOut, Menu, UserRound, X } from "lucide-react";
 import { SITE_BRAND } from "@/data/site-content";
 import { useLanguage } from "@/components/LanguageContext";
+import { useMemberAuth } from "@/components/MemberAuthContext";
 
 export function SiteLogo({ compact = false }: { compact?: boolean }) {
   if (SITE_BRAND.logoUrl) {
@@ -48,6 +49,7 @@ export function SiteLogo({ compact = false }: { compact?: boolean }) {
 
 export function SiteHeader() {
   const { lang, toggleLang, t } = useLanguage();
+  const { user, signOut } = useMemberAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<"reseau" | "services" | null>(null);
 
@@ -147,6 +149,9 @@ export function SiteHeader() {
           <Link to="/appels-doffres" className={navLinkClass}>
             {t("Appels d'offres", "Tenders")}
           </Link>
+          <Link to="/emploi" className={navLinkClass}>
+            {t("Emploi", "Jobs")}
+          </Link>
           <Link to="/actualite" className={navLinkClass}>
             {t("Actualité", "News")}
           </Link>
@@ -159,6 +164,23 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            to={user ? "/espace-employe" : "/auth"}
+            className="hidden items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-primary hover:bg-surface lg:inline-flex"
+          >
+            <UserRound className="h-4 w-4 text-azure" />
+            <span className="hidden xl:inline">{user ? t("Mon espace", "My area") : t("Espace membres", "Members area")}</span>
+          </Link>
+          {user && (
+            <button
+              type="button"
+              onClick={() => void signOut()}
+              className="hidden h-9 w-9 items-center justify-center rounded-md border border-border text-primary hover:bg-surface lg:inline-flex"
+              aria-label={t("Se déconnecter", "Sign out")}
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          )}
           <button
             type="button"
             onClick={toggleLang}
@@ -207,12 +229,23 @@ export function SiteHeader() {
             <Link to="/appels-doffres" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
               {t("Appels d'offres", "Tenders")}
             </Link>
+            <Link to="/emploi" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
+              {t("Emploi", "Jobs")}
+            </Link>
             <Link to="/actualite" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
               {t("Actualité", "News")}
             </Link>
             <Link to="/galerie" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
               {t("Galerie", "Gallery")}
             </Link>
+            <Link to={user ? "/espace-employe" : "/auth"} onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
+              {user ? t("Mon espace", "My area") : t("Espace membres", "Members area")}
+            </Link>
+            {user && (
+              <button type="button" onClick={() => { setMobileOpen(false); void signOut(); }} className="rounded-md px-3 py-2 text-left font-semibold text-primary hover:bg-surface">
+                {t("Se déconnecter", "Sign out")}
+              </button>
+            )}
             <Link to="/contact" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
               {t("Contact", "Contact")}
             </Link>

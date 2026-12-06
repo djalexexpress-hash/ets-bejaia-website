@@ -36,6 +36,9 @@ export function SiteFooter() {
             <Link to="/presentation" className="hover:text-navy-deep-foreground hover:underline">
               {t("Présentation", "About")}
             </Link>
+            <Link to="/emploi" className="hover:text-navy-deep-foreground hover:underline">
+              {t("Emploi", "Jobs")}
+            </Link>
             <Link to="/actualite" className="hover:text-navy-deep-foreground hover:underline">
               {t("Actualité", "News")}
             </Link>
@@ -47,6 +50,9 @@ export function SiteFooter() {
             </Link>
             <Link to="/nos-services" className="hover:text-navy-deep-foreground hover:underline">
               {t("Nos services", "Services")}
+            </Link>
+            <Link to="/auth" className="hover:text-navy-deep-foreground hover:underline">
+              {t("Espace membres", "Members area")}
             </Link>
             <Link to="/contact" className="hover:text-navy-deep-foreground hover:underline">
               {t("Contact", "Contact")}

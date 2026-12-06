@@ -16,6 +16,7 @@ import { LanguageProvider } from "@/components/LanguageContext";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Toaster } from "@/components/ui/sonner";
+import { MemberAuthProvider } from "@/components/MemberAuthContext";
 
 function NotFoundComponent() {
   return (
@@ -140,14 +141,16 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
-        <div className="flex min-h-screen flex-col bg-background text-foreground">
-          <SiteHeader />
-          <main id="content" className="flex-1">
-            <Outlet />
-          </main>
-          <SiteFooter />
-        </div>
-        <Toaster />
+        <MemberAuthProvider>
+          <div className="flex min-h-screen flex-col bg-background text-foreground">
+            <SiteHeader />
+            <main id="content" className="flex-1">
+              <Outlet />
+            </main>
+            <SiteFooter />
+          </div>
+          <Toaster />
+        </MemberAuthProvider>
       </LanguageProvider>
     </QueryClientProvider>
   );

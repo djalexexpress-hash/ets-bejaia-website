@@ -52,7 +52,7 @@ function HorairesPage() {
                   <td className="px-5 py-4">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
                       <Clock className="h-3.5 w-3.5" />
-                      {line.frequency}
+                      {t(line.frequency, "To be confirmed")}
                     </span>
                   </td>
                 </tr>

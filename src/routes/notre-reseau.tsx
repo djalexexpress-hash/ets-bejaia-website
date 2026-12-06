@@ -26,8 +26,8 @@ function NotreReseauPage() {
       <PageBanner
         title={t("Notre réseau", "Our Network")}
         subtitle={t(
-          "Actuellement, l'entreprise dispose d'une flotte de 34 bus en service pour assurer un service permanent réparti sur 5 lignes.",
-          "Currently operating 34 active buses delivering continuous daily service across 5 lines."
+          "Actuellement, l'entreprise dispose d'une flotte de 48 bus en service pour assurer un service permanent réparti sur 12 lignes.",
+          "Currently operating 48 active buses delivering continuous daily service across 12 lines."
         )}
       />
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -61,7 +61,7 @@ function NotreReseauPage() {
                 {line.terminusA} <ArrowRight className="inline h-3.5 w-3.5" /> {line.terminusB}
               </p>
               <p className="mt-3 text-xs font-semibold text-azure">
-                {t("Fréquence moyenne :", "Average frequency:")} {line.frequency}
+                {t("Fréquence :", "Frequency:")} {t(line.frequency, "To be confirmed")}
               </p>
             </article>
           ))}

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/itineraires")({
   head: () => ({
     meta: [
       { title: "Itinéraires et plans des lignes – E.T.U.C CHLEF" },
-      { name: "description", content: "Détail des arrêts et plans des 5 lignes du réseau E.T.U.C Chlef." },
+      { name: "description", content: "Détail des arrêts et plans des 12 lignes du réseau E.T.U.C Chlef." },
       { property: "og:title", content: "Itinéraires et plans des lignes – E.T.U.C CHLEF" },
       { property: "og:description", content: "Parcours et stations desservies sur chaque ligne E.T.U.C Chlef." },
       { property: "og:type", content: "website" },

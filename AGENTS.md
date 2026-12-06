@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep member and HR data behind authenticated server functions; route guards are only navigation aids and never replace server-side role and account-approval checks.
+- Use the single `src/data/transit-lines.ts` network dataset on every public page so line counts, timetables, and routes stay consistent.

@@ -17,9 +17,10 @@ function safeRedirect(value: string | undefined): string {
 }
 
 export const Route = createFileRoute("/auth")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    redirect: typeof search.redirect === "string" ? search.redirect : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>) => {
+    const redirect = search["redirect"];
+    return typeof redirect === "string" ? { redirect } : {};
+  },
   head: () => ({
     meta: [
       { title: "Espace membres – E.T.U.C CHLEF" },

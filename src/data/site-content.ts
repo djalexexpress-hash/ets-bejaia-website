@@ -54,8 +54,8 @@ export const HERO_SLIDES = [
 ] as const;
 
 export const KEY_STATS = [
-  { id: "buses", value: "44", labelFr: "Nombre de bus", labelEn: "Number of buses" },
-  { id: "lines", value: "5", labelFr: "Nombre de lignes", labelEn: "Number of lines" },
+  { id: "buses", value: "48", labelFr: "Nombre de bus", labelEn: "Number of buses" },
+  { id: "lines", value: "12", labelFr: "Nombre de lignes", labelEn: "Number of lines" },
   { id: "seats", value: "100 places/bus", labelFr: "Nombre de places offertes", labelEn: "Capacity per bus" },
   { id: "passengers", value: "+ 7 millions", labelFr: "Nombre de voyageurs transportés", labelEn: "Passengers carried" },
 ] as const;
@@ -66,8 +66,8 @@ export const SERVICES_LIST = [
     icon: "bus" as const,
     titleFr: "Transport public de voyageurs",
     titleEn: "Public passenger transport",
-    descFr: "Desserte urbaine et suburbaine quotidienne assurée sur 5 lignes régulières avec des tarifs accessibles.",
-    descEn: "Daily urban and suburban service across 5 regular lines at affordable fares.",
+    descFr: "Desserte urbaine et suburbaine quotidienne assurée sur 12 lignes régulières avec des tarifs accessibles.",
+    descEn: "Daily urban and suburban service across 12 regular lines at affordable fares.",
   },
   {
     id: "publicite",
@@ -95,81 +95,8 @@ export const SERVICES_LIST = [
   },
 ] as const;
 
-export interface TransitLine {
-  id: string;
-  code: string;
-  nameFr: string;
-  nameEn: string;
-  terminusA: string;
-  terminusB: string;
-  firstBus: string;
-  lastBus: string;
-  frequency: string;
-  stops: string[];
-}
-
-export const TRANSIT_LINES: TransitLine[] = [
-  {
-    id: "ligne-1",
-    code: "Ligne 1",
-    nameFr: "Gare Routière — Centre-Ville — Hay Bensouna",
-    nameEn: "Bus Station — City Center — Hay Bensouna",
-    terminusA: "Gare Routière de Chlef",
-    terminusB: "Hay Bensouna",
-    firstBus: "06:00",
-    lastBus: "20:00",
-    frequency: "15 min",
-    stops: ["Gare Routière", "Place de la Solidarité", "Centre-Ville Chlef", "Hay El Nasr", "Hay Bensouna"],
-  },
-  {
-    id: "ligne-2",
-    code: "Ligne 2",
-    nameFr: "Centre-Ville — Pôle Universitaire Ouled Fares",
-    nameEn: "City Center — Ouled Fares University Campus",
-    terminusA: "Centre-Ville Chlef",
-    terminusB: "Université Hassiba Benbouali",
-    firstBus: "06:15",
-    lastBus: "19:45",
-    frequency: "20 min",
-    stops: ["Centre-Ville", "Hay Es-Salam", "Hay Chorfa", "Carrefour Ouled Fares", "Université Hassiba Benbouali"],
-  },
-  {
-    id: "ligne-3",
-    code: "Ligne 3",
-    nameFr: "Chettia — Centre-Ville — Gare Routière",
-    nameEn: "Chettia — City Center — Bus Station",
-    terminusA: "Chettia",
-    terminusB: "Gare Routière",
-    firstBus: "06:00",
-    lastBus: "19:30",
-    frequency: "20 min",
-    stops: ["Chettia Centre", "Cité Nouvelle", "Pont de l'Oued", "Centre-Ville Chlef", "Gare Routière"],
-  },
-  {
-    id: "ligne-4",
-    code: "Ligne 4",
-    nameFr: "Ouled Mohamed — Hôpital — Hay Salem",
-    nameEn: "Ouled Mohamed — Hospital — Hay Salem",
-    terminusA: "Ouled Mohamed",
-    terminusB: "Hay Salem",
-    firstBus: "06:30",
-    lastBus: "19:30",
-    frequency: "25 min",
-    stops: ["Ouled Mohamed", "Hôpital Sœurs Bedj", "Centre-Ville", "Hay El Houria", "Hay Salem"],
-  },
-  {
-    id: "ligne-5",
-    code: "Ligne 5",
-    nameFr: "Oued Sly — Zone Industrielle — Centre-Ville",
-    nameEn: "Oued Sly — Industrial Zone — City Center",
-    terminusA: "Oued Sly",
-    terminusB: "Centre-Ville Chlef",
-    firstBus: "06:15",
-    lastBus: "20:00",
-    frequency: "20 min",
-    stops: ["Oued Sly", "Zone Industrielle", "Cité 1er Novembre", "Gare Ferroviaire", "Centre-Ville Chlef"],
-  },
-];
+export { TRANSIT_LINES } from "@/data/transit-lines";
+export type { TransitLine } from "@/data/transit-lines";
 
 export const ANNEX_TARIFFS = [
   {
