@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { useLanguage } from "@/components/LanguageContext";
-import { SITE_BRAND, TRANSIT_LINES } from "@/data/site-content";
+import { NetworkMap } from "@/components/NetworkMap";
+import { TRANSIT_LINES } from "@/data/site-content";
 
 export const Route = createFileRoute("/itineraires")({
   head: () => ({
@@ -31,22 +32,7 @@ function ItinerairesPage() {
         )}
       />
       <section className="mx-auto max-w-7xl space-y-6 px-4 py-14 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-dashed border-azure/40 bg-surface p-6">
-          <h2 className="font-display text-lg font-bold text-primary">
-            {t("Plan global du réseau (emplacement photo)", "Full network map (photo slot)")}
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {t(
-              "Dès que vous nous transmettrez votre carte officielle du réseau, elle s'affichera ici en grand format.",
-              "Once you share your official network map image, it will appear here in full size."
-            )}
-          </p>
-          <img
-            src={SITE_BRAND.yutongBusUrl}
-            alt={t("Aperçu flotte E.T.U.C Chlef", "E.T.U.C Chlef fleet preview")}
-            className="mt-4 max-h-72 w-full rounded-xl object-cover"
-          />
-        </div>
+        <NetworkMap />
 
         <div className="space-y-4">
           {TRANSIT_LINES.map((line) => (
