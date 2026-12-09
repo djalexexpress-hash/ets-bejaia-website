@@ -72,13 +72,13 @@ export function NetworkMap() {
 
   return (
     <div className="rounded-2xl border border-border bg-card p-4 shadow-xs sm:p-6">
-      <h2 className="font-display text-lg font-bold text-primary">{t("Carte du réseau et arrêts de bus", "Network map & bus stops")}</h2>
+      <h2 className="font-display text-lg font-bold text-primary">{t("Carte du réseau et arrêts de bus", "خريطة الشبكة ومحطات الحافلات")}</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        {t(`${network.lines.length} lignes et ${network.stops.length} arrêts. Cliquez sur un arrêt ou une ligne pour voir son nom.`, `${network.lines.length} lines and ${network.stops.length} stops. Click a stop or line to see its name.`)}
+        {t(`${network.lines.length} lignes et ${network.stops.length} arrêts. Cliquez sur un arrêt ou une ligne pour voir son nom.`, `${network.lines.length} خطاً و${network.stops.length} محطة. اضغط على محطة أو خط لعرض اسمه.`)}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" onClick={() => setSelected("all")} className={`rounded-full border px-3 py-1 text-xs font-semibold ${selected === "all" ? "bg-primary text-primary-foreground" : "border-border"}`}>
-          {t("Toutes les lignes", "All lines")}
+          {t("Toutes les lignes", "جميع الخطوط")}
         </button>
         {network.lines.map((line) => (
           <button key={line.lineId} type="button" onClick={() => setSelected(line.lineId)} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${selected === line.lineId ? "bg-primary text-primary-foreground" : "border-border"}`}>
@@ -88,7 +88,7 @@ export function NetworkMap() {
         ))}
       </div>
       {failed ? (
-        <p className="mt-4 text-sm text-destructive">{t("La carte n’a pas pu être chargée.", "The map could not be loaded.")}</p>
+        <p className="mt-4 text-sm text-destructive">{t("La carte n’a pas pu être chargée.", "تعذّر تحميل الخريطة.")}</p>
       ) : (
         <div ref={ref} className="mt-4 h-[520px] w-full overflow-hidden rounded-xl bg-surface" />
       )}

@@ -66,7 +66,7 @@ function AuthPage() {
     event.preventDefault();
     setError("");
     if (mode === "signup" && password !== confirmation) {
-      setError(t("Les mots de passe ne correspondent pas.", "Passwords do not match."));
+      setError(t("Les mots de passe ne correspondent pas.", "كلمتا المرور غير متطابقتين."));
       return;
     }
     setLoading(true);
@@ -76,7 +76,7 @@ function AuthPage() {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (resetError) throw resetError;
-        toast.success(t("Le lien de récupération a été envoyé par e-mail.", "The recovery link has been sent by email."));
+        toast.success(t("Le lien de récupération a été envoyé par e-mail.", "تم إرسال رابط الاسترجاع عبر البريد الإلكتروني."));
         setMode("signin");
       } else if (mode === "signup") {
         const { data, error: signUpError } = await supabase.auth.signUp({
@@ -96,7 +96,7 @@ function AuthPage() {
         await navigate({ to: destination });
       }
     } catch {
-      setError(t("L’opération a échoué. Vérifiez vos informations ou réessayez.", "The operation failed. Check your details or try again."));
+      setError(t("L’opération a échoué. Vérifiez vos informations ou réessayez.", "فشلت العملية. تحقق من معلوماتك أو حاول مجدداً."));
     } finally {
       setLoading(false);
     }
@@ -112,71 +112,71 @@ function AuthPage() {
       if (result.redirected) return;
       await navigate({ to: destination });
     } catch {
-      setError(t("La connexion n’a pas abouti. Veuillez réessayer.", "Sign-in failed. Please try again."));
+      setError(t("La connexion n’a pas abouti. Veuillez réessayer.", "فشل تسجيل الدخول. يرجى المحاولة مجدداً."));
       setLoading(false);
     }
   }
 
   return (
     <div>
-      <PageBanner title={t("Espace membres", "Members area")} subtitle={t("Accédez aux demandes internes réservées aux membres validés de l’entreprise.", "Access internal requests reserved for approved company members.")} />
+      <PageBanner title={t("Espace membres", "فضاء الأعضاء")} subtitle={t("Accédez aux demandes internes réservées aux membres validés de l’entreprise.", "الوصول إلى الطلبات الداخلية المخصصة لأعضاء المؤسسة المعتمدين.")} />
       <section className="mx-auto flex max-w-7xl justify-center px-4 py-14 sm:px-6 lg:px-8">
         <div className="w-full max-w-lg rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8">
           {sessionLoading ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">{t("Chargement…", "Loading…")}</p>
+            <p className="py-8 text-center text-sm text-muted-foreground">{t("Chargement…", "جارٍ التحميل…")}</p>
           ) : confirmationSent ? (
             <div className="text-center">
               <Mail className="mx-auto h-12 w-12 text-emerald-brand" />
-              <h1 className="mt-4 font-display text-2xl font-bold text-primary">{t("Confirmez votre e-mail", "Confirm your email")}</h1>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("Cliquez sur le lien reçu, puis connectez-vous. Votre compte devra ensuite être validé par les ressources humaines.", "Click the link you received, then sign in. Your account must then be approved by Human Resources.")}</p>
-              <Button className="mt-6" onClick={() => { setConfirmationSent(false); setMode("signin"); }}>{t("Retour à la connexion", "Back to sign in")}</Button>
+              <h1 className="mt-4 font-display text-2xl font-bold text-primary">{t("Confirmez votre e-mail", "أكّد بريدك الإلكتروني")}</h1>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{t("Cliquez sur le lien reçu, puis connectez-vous. Votre compte devra ensuite être validé par les ressources humaines.", "اضغط على الرابط المستلم ثم سجّل الدخول. يجب بعدها أن تقبل الموارد البشرية حسابك.")}</p>
+              <Button className="mt-6" onClick={() => { setConfirmationSent(false); setMode("signin"); }}>{t("Retour à la connexion", "العودة إلى تسجيل الدخول")}</Button>
             </div>
           ) : (
             <>
               <div className="text-center">
                 <UserRound className="mx-auto h-10 w-10 text-azure" />
                 <h1 className="mt-3 font-display text-2xl font-bold text-primary">
-                  {mode === "signin" ? t("Connexion", "Sign in") : mode === "signup" ? t("Créer un compte", "Create an account") : t("Mot de passe oublié", "Forgot password")}
+                  {mode === "signin" ? t("Connexion", "تسجيل الدخول") : mode === "signup" ? t("Créer un compte", "إنشاء حساب") : t("Mot de passe oublié", "نسيت كلمة المرور")}
                 </h1>
-                <p className="mt-2 text-sm text-muted-foreground">{t("Utilisez votre adresse e-mail professionnelle ou personnelle.", "Use your work or personal email address.")}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{t("Utilisez votre adresse e-mail professionnelle ou personnelle.", "استخدم بريدك الإلكتروني المهني أو الشخصي.")}</p>
               </div>
 
               {mode !== "forgot" && (
                 <div className="mt-6 grid gap-3">
                   <Button type="button" variant="outline" disabled={loading} onClick={() => void handleOAuth("google")} className="h-11 w-full border font-medium" style={{ backgroundColor: "#FFFFFF", borderColor: "#747775", color: "#1F1F1F" }}>
-                    <GoogleLogo />{t("Continuer avec Google", "Continue with Google")}
+                    <GoogleLogo />{t("Continuer avec Google", "المتابعة باستخدام Google")}
                   </Button>
                   <Button type="button" variant="outline" disabled={loading} onClick={() => void handleOAuth("lovable")} className="h-11 w-full">
-                    <LovableMark className="h-[18px] w-[18px]" />{t("Continuer avec Lovable", "Continue with Lovable")}
+                    <LovableMark className="h-[18px] w-[18px]" />{t("Continuer avec Lovable", "المتابعة باستخدام Lovable")}
                   </Button>
-                  <div className="flex items-center gap-3 py-1 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />{t("ou avec l’e-mail", "or with email")}<span className="h-px flex-1 bg-border" /></div>
+                  <div className="flex items-center gap-3 py-1 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />{t("ou avec l’e-mail", "أو بالبريد الإلكتروني")}<span className="h-px flex-1 bg-border" /></div>
                 </div>
               )}
 
               {error && <p role="alert" className="mt-5 rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</p>}
               <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-                <label className="block text-sm font-semibold text-foreground">{t("Adresse e-mail", "Email address")}
+                <label className="block text-sm font-semibold text-foreground">{t("Adresse e-mail", "البريد الإلكتروني")}
                   <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" required maxLength={255} className={inputClass} />
                 </label>
                 {mode !== "forgot" && (
-                  <label className="block text-sm font-semibold text-foreground">{t("Mot de passe", "Password")}
+                  <label className="block text-sm font-semibold text-foreground">{t("Mot de passe", "كلمة المرور")}
                     <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete={mode === "signup" ? "new-password" : "current-password"} required minLength={8} className={inputClass} />
                   </label>
                 )}
                 {mode === "signup" && (
-                  <label className="block text-sm font-semibold text-foreground">{t("Confirmer le mot de passe", "Confirm password")}
+                  <label className="block text-sm font-semibold text-foreground">{t("Confirmer le mot de passe", "تأكيد كلمة المرور")}
                     <input type="password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} autoComplete="new-password" required minLength={8} className={inputClass} />
                   </label>
                 )}
                 <Button type="submit" disabled={loading} className="h-11 w-full">
-                  <KeyRound className="h-4 w-4" />{loading ? t("Veuillez patienter…", "Please wait…") : mode === "signin" ? t("Se connecter", "Sign in") : mode === "signup" ? t("Créer mon compte", "Create my account") : t("Envoyer le lien", "Send the link")}
+                  <KeyRound className="h-4 w-4" />{loading ? t("Veuillez patienter…", "يرجى الانتظار…") : mode === "signin" ? t("Se connecter", "تسجيل الدخول") : mode === "signup" ? t("Créer mon compte", "إنشاء حسابي") : t("Envoyer le lien", "إرسال الرابط")}
                 </Button>
               </form>
 
               <div className="mt-5 space-y-2 text-center text-sm">
-                {mode === "signin" && <button type="button" onClick={() => { setMode("forgot"); setError(""); }} className="block w-full text-primary hover:underline">{t("Mot de passe oublié ?", "Forgot your password?")}</button>}
+                {mode === "signin" && <button type="button" onClick={() => { setMode("forgot"); setError(""); }} className="block w-full text-primary hover:underline">{t("Mot de passe oublié ?", "هل نسيت كلمة المرور؟")}</button>}
                 <button type="button" onClick={() => { setMode(mode === "signup" ? "signin" : "signup"); setError(""); }} className="block w-full font-semibold text-azure hover:underline">
-                  {mode === "signup" ? t("J’ai déjà un compte", "I already have an account") : t("Créer un compte membre", "Create a member account")}
+                  {mode === "signup" ? t("J’ai déjà un compte", "لدي حساب بالفعل") : t("Créer un compte membre", "إنشاء حساب عضو")}
                 </button>
               </div>
             </>

@@ -25,10 +25,10 @@ function ItinerairesPage() {
   return (
     <div>
       <PageBanner
-        title={t("Itinéraires et plans des lignes", "Routes & Line Maps")}
+        title={t("Itinéraires et plans des lignes", "المسارات ومخططات الخطوط")}
         subtitle={t(
           "Consultez le tracé et les arrêts principaux desservis par chaque ligne du réseau.",
-          "Browse the route paths and key stops served by every line on the network."
+          "اطلع على مسارات ومحطات كل خط من خطوط الشبكة."
         )}
       />
       <section className="mx-auto max-w-7xl space-y-6 px-4 py-14 sm:px-6 lg:px-8">
@@ -42,7 +42,7 @@ function ItinerairesPage() {
                   {line.code}
                 </span>
                 <h3 className="font-display text-lg font-bold text-primary">
-                  {t(line.nameFr, line.nameEn)}
+                  {t(line.nameFr, line.nameAr)}
                 </h3>
               </div>
               <ol className="mt-4 flex flex-wrap items-center gap-2">

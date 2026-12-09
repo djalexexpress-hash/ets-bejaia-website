@@ -23,10 +23,10 @@ function GaleriePage() {
   return (
     <div>
       <PageBanner
-        title={t("Galerie", "Gallery")}
+        title={t("Galerie", "معرض الصور")}
         subtitle={t(
           "Découvrez en images la flotte, les équipes et les campagnes de l'E.T.U.C Chlef.",
-          "Explore photos of the fleet, teams, and campaigns of E.T.U.C Chlef."
+          "اكتشف صور الأسطول والفرق وحملات مؤسسة النقل الحضري بالشلف."
         )}
       />
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -35,15 +35,15 @@ function GaleriePage() {
             <figure key={photo.id} className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
               <img
                 src={photo.src}
-                alt={t(photo.titleFr, photo.titleEn)}
+                alt={t(photo.titleFr, photo.titleAr)}
                 className="aspect-[4/3] w-full object-cover"
               />
               <figcaption className="p-4">
                 <span className="text-xs font-bold uppercase tracking-wider text-azure">
-                  {t(photo.categoryFr, photo.categoryEn)}
+                  {t(photo.categoryFr, photo.categoryAr)}
                 </span>
                 <p className="mt-1 font-display text-base font-bold text-primary">
-                  {t(photo.titleFr, photo.titleEn)}
+                  {t(photo.titleFr, photo.titleAr)}
                 </p>
               </figcaption>
             </figure>

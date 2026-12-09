@@ -43,40 +43,40 @@ function ResetPasswordPage() {
     event.preventDefault();
     setError("");
     if (password !== confirmation) {
-      setError(t("Les mots de passe ne correspondent pas.", "Passwords do not match."));
+      setError(t("Les mots de passe ne correspondent pas.", "كلمتا المرور غير متطابقتين."));
       return;
     }
     setLoading(true);
     const { error: updateError } = await supabase.auth.updateUser({ password });
     setLoading(false);
     if (updateError) {
-      setError(t("Le mot de passe n’a pas pu être modifié. Utilisez un lien récent.", "The password could not be changed. Please use a recent link."));
+      setError(t("Le mot de passe n’a pas pu être modifié. Utilisez un lien récent.", "تعذّر تغيير كلمة المرور. يرجى استخدام رابط حديث."));
       return;
     }
-    toast.success(t("Votre mot de passe a été modifié.", "Your password has been changed."));
+    toast.success(t("Votre mot de passe a été modifié.", "تم تغيير كلمة المرور."));
     await supabase.auth.signOut();
     await navigate({ to: "/auth", replace: true });
   }
 
   return (
     <div>
-      <PageBanner title={t("Nouveau mot de passe", "New password")} subtitle={t("Sécurisez à nouveau votre accès à l’espace membres.", "Secure your access to the members area again.")} />
+      <PageBanner title={t("Nouveau mot de passe", "كلمة المرور الجديدة")} subtitle={t("Sécurisez à nouveau votre accès à l’espace membres.", "أمّن وصولك إلى فضاء الأعضاء من جديد.")} />
       <section className="mx-auto flex max-w-7xl justify-center px-4 py-14 sm:px-6">
         <div className="w-full max-w-md rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8">
-          {!ready ? <p className="text-center text-sm text-muted-foreground">{t("Vérification du lien…", "Checking the link…")}</p> : !validRecovery ? (
-            <p role="alert" className="text-center text-sm text-destructive">{t("Ce lien est invalide ou expiré. Demandez un nouveau lien depuis la page de connexion.", "This link is invalid or expired. Request a new link from the sign-in page.")}</p>
+          {!ready ? <p className="text-center text-sm text-muted-foreground">{t("Vérification du lien…", "جارٍ التحقق من الرابط…")}</p> : !validRecovery ? (
+            <p role="alert" className="text-center text-sm text-destructive">{t("Ce lien est invalide ou expiré. Demandez un nouveau lien depuis la page de connexion.", "هذا الرابط غير صالح أو منتهي الصلاحية. اطلب رابطاً جديداً من صفحة تسجيل الدخول.")}</p>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <KeyRound className="mx-auto h-10 w-10 text-azure" />
-              <h1 className="text-center font-display text-2xl font-bold text-primary">{t("Choisir un mot de passe", "Choose a password")}</h1>
+              <h1 className="text-center font-display text-2xl font-bold text-primary">{t("Choisir un mot de passe", "اختر كلمة مرور")}</h1>
               {error && <p role="alert" className="rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</p>}
-              <label className="block text-sm font-semibold">{t("Nouveau mot de passe", "New password")}
+              <label className="block text-sm font-semibold">{t("Nouveau mot de passe", "كلمة المرور الجديدة")}
                 <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} autoComplete="new-password" className="mt-1.5 w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" />
               </label>
-              <label className="block text-sm font-semibold">{t("Confirmer le mot de passe", "Confirm password")}
+              <label className="block text-sm font-semibold">{t("Confirmer le mot de passe", "تأكيد كلمة المرور")}
                 <input type="password" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} required minLength={8} autoComplete="new-password" className="mt-1.5 w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" />
               </label>
-              <Button type="submit" disabled={loading} className="h-11 w-full">{loading ? t("Modification…", "Updating…") : t("Modifier le mot de passe", "Update password")}</Button>
+              <Button type="submit" disabled={loading} className="h-11 w-full">{loading ? t("Modification…", "جارٍ التحديث…") : t("Modifier le mot de passe", "تحديث كلمة المرور")}</Button>
             </form>
           )}
         </div>

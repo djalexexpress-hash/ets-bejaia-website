@@ -24,10 +24,10 @@ function ActualitePage() {
   return (
     <div>
       <PageBanner
-        title={t("Actualité", "News")}
+        title={t("Actualité", "الأخبار")}
         subtitle={t(
           "Communiqués officiels, nouveautés sur les lignes et actions citoyennes de l'E.T.U.C Chlef.",
-          "Official announcements, route updates, and civic campaigns from E.T.U.C Chlef."
+          "البلاغات الرسمية وتحديثات الخطوط والحملات المواطنية لمؤسسة النقل الحضري بالشلف."
         )}
       />
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -36,7 +36,7 @@ function ActualitePage() {
             <article key={item.id} className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
               <img
                 src={item.image}
-                alt={t(item.titleFr, item.titleEn)}
+                alt={t(item.titleFr, item.titleAr)}
                 className="aspect-[16/10] w-full object-cover"
               />
               <div className="p-6">
@@ -45,10 +45,10 @@ function ActualitePage() {
                   {item.date}
                 </p>
                 <h2 className="mt-2 font-display text-lg font-bold text-primary">
-                  {t(item.titleFr, item.titleEn)}
+                  {t(item.titleFr, item.titleAr)}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {t(item.excerptFr, item.excerptEn)}
+                  {t(item.excerptFr, item.excerptAr)}
                 </p>
               </div>
             </article>

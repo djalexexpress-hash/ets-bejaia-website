@@ -17,57 +17,57 @@ export function SiteFooter() {
           <p className="text-sm leading-relaxed text-navy-deep-foreground/80">
             {t(
               `${SITE_BRAND.name} est l'établissement public de transport urbain et suburbain de la wilaya de Chlef.`,
-              `${SITE_BRAND.name} is the public urban and suburban transport establishment of the wilaya of Chlef.`
+              `${SITE_BRAND.name} هي المؤسسة العمومية للنقل الحضري وشبه الحضري لولاية الشلف.`
             )}
           </p>
         </div>
 
         <div>
           <h3 className="font-display text-sm font-bold uppercase tracking-wider text-navy-deep-foreground">
-            {t("Navigation", "Navigation")}
+            {t("Navigation", "التصفح")}
           </h3>
           <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm text-navy-deep-foreground/80">
             <Link to="/" className="hover:text-navy-deep-foreground hover:underline">
-              {t("Accueil", "Home")}
+              {t("Accueil", "الرئيسية")}
             </Link>
             <Link to="/appels-doffres" className="hover:text-navy-deep-foreground hover:underline">
-              {t("Appels d'offres", "Tenders")}
+              {t("Appels d'offres", "المناقصات")}
             </Link>
             <Link to="/presentation" className="hover:text-navy-deep-foreground hover:underline">
-              {t("Présentation", "About")}
+              {t("Présentation", "تقديم")}
             </Link>
             <Link to="/emploi" className="hover:text-navy-deep-foreground hover:underline">
-              {t("Emploi", "Jobs")}
+              {t("Emploi", "التوظيف")}
             </Link>
             <Link to="/actualite" className="hover:text-navy-deep-foreground hover:underline">
-              {t("Actualité", "News")}
+              {t("Actualité", "الأخبار")}
             </Link>
             <Link to="/notre-reseau" className="hover:text-navy-deep-foreground hover:underline">
-              {t("Le réseau", "Network")}
+              {t("Le réseau", "الشبكة")}
             </Link>
             <Link to="/galerie" className="hover:text-navy-deep-foreground hover:underline">
-              {t("Galerie", "Gallery")}
+              {t("Galerie", "معرض الصور")}
             </Link>
             <Link to="/nos-services" className="hover:text-navy-deep-foreground hover:underline">
-              {t("Nos services", "Services")}
+              {t("Nos services", "خدماتنا")}
             </Link>
             <Link to="/auth" className="hover:text-navy-deep-foreground hover:underline">
-              {t("Espace membres", "Members area")}
+              {t("Espace membres", "فضاء الأعضاء")}
             </Link>
             <Link to="/contact" className="hover:text-navy-deep-foreground hover:underline">
-              {t("Contact", "Contact")}
+              {t("Contact", "اتصل بنا")}
             </Link>
           </div>
         </div>
 
         <div>
           <h3 className="font-display text-sm font-bold uppercase tracking-wider text-navy-deep-foreground">
-            {t("Contact", "Contact")}
+            {t("Contact", "اتصل بنا")}
           </h3>
           <ul className="mt-4 space-y-3 text-sm text-navy-deep-foreground/80">
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-brand" />
-              <span>{t(SITE_BRAND.addressFr, SITE_BRAND.addressEn)}</span>
+              <span>{t(SITE_BRAND.addressFr, SITE_BRAND.addressAr)}</span>
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="h-4 w-4 shrink-0 text-emerald-brand" />
@@ -82,7 +82,7 @@ export function SiteFooter() {
 
         <div className="space-y-4">
           <h3 className="font-display text-sm font-bold uppercase tracking-wider text-navy-deep-foreground">
-            {t("Suivez-nous", "Follow us")}
+            {t("Suivez-nous", "تابعونا")}
           </h3>
           <div className="flex flex-wrap gap-2.5">
             <a
@@ -116,7 +116,7 @@ export function SiteFooter() {
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-deep-foreground/90 underline underline-offset-4 hover:text-navy-deep-foreground"
           >
-            {t("Site web du ministère des transports", "Ministry of Transport website")}
+            {t("Site web du ministère des transports", "الموقع الإلكتروني لوزارة النقل")}
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -127,7 +127,7 @@ export function SiteFooter() {
           <p>
             {SITE_BRAND.name} | © {SITE_BRAND.copyrightYear}
           </p>
-          <p>{t("Transport Urbain et Suburbain — Wilaya de Chlef", "Urban & Suburban Transit — Wilaya of Chlef")}</p>
+          <p>{t("Transport Urbain et Suburbain — Wilaya de Chlef", "النقل الحضري وشبه الحضري — ولاية الشلف")}</p>
         </div>
       </div>
     </footer>

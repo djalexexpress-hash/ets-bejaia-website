@@ -31,18 +31,18 @@ function ContactPage() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) {
-      setError(t("Veuillez remplir votre nom, votre e-mail et votre message.", "Please fill in your name, email, and message."));
+      setError(t("Veuillez remplir votre nom, votre e-mail et votre message.", "يرجى ملء الاسم والبريد الإلكتروني والرسالة."));
       return;
     }
     if (!email.includes("@")) {
-      setError(t("Veuillez saisir une adresse e-mail valide.", "Please enter a valid email address."));
+      setError(t("Veuillez saisir une adresse e-mail valide.", "يرجى إدخال بريد إلكتروني صحيح."));
       return;
     }
     setError("");
     toast.success(
       t(
         "Votre message a bien été préparé. Merci de nous avoir contactés !",
-        "Your message has been submitted. Thank you for contacting us!"
+        "تم إرسال رسالتك. شكراً لتواصلكم معنا!"
       )
     );
     setName("");
@@ -54,10 +54,10 @@ function ContactPage() {
   return (
     <div>
       <PageBanner
-        title={t("Contactez-nous", "Contact Us")}
+        title={t("Contactez-nous", "اتصل بنا")}
         subtitle={t(
           "Notre équipe reste à votre écoute pour toute information sur les lignes, horaires ou demandes de prestations.",
-          "Reach out to our team for route inquiries, feedback, or commercial quotes."
+          "تواصلوا مع فريقنا للاستفسار عن الخطوط أو لتقديم ملاحظاتكم أو طلب عروض أسعار."
         )}
       />
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -65,12 +65,12 @@ function ContactPage() {
           <div className="space-y-4 lg:col-span-5">
             <div className="rounded-xl border border-border bg-surface p-6">
               <h2 className="font-display text-lg font-bold text-primary">
-                {t("Coordonnées", "Contact Details")}
+                {t("Coordonnées", "معلومات الاتصال")}
               </h2>
               <ul className="mt-5 space-y-4 text-sm text-foreground">
                 <li className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-azure" />
-                  <span>{t(SITE_BRAND.addressFr, SITE_BRAND.addressEn)}</span>
+                  <span>{t(SITE_BRAND.addressFr, SITE_BRAND.addressAr)}</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <Phone className="h-5 w-5 shrink-0 text-azure" />
@@ -86,7 +86,7 @@ function ContactPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-card p-6 shadow-xs lg:col-span-7">
             <h2 className="font-display text-lg font-bold text-primary">
-              {t("Envoyer un message", "Send a message")}
+              {t("Envoyer un message", "إرسال رسالة")}
             </h2>
             {error && (
               <p role="alert" className="rounded-md bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
@@ -96,7 +96,7 @@ function ContactPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="contact-name" className="block text-sm font-semibold text-foreground">
-                  {t("Nom complet *", "Full name *")}
+                  {t("Nom complet *", "الاسم الكامل *")}
                 </label>
                 <input
                   id="contact-name"
@@ -108,7 +108,7 @@ function ContactPage() {
               </div>
               <div>
                 <label htmlFor="contact-email" className="block text-sm font-semibold text-foreground">
-                  {t("Adresse e-mail *", "Email address *")}
+                  {t("Adresse e-mail *", "البريد الإلكتروني *")}
                 </label>
                 <input
                   id="contact-email"
@@ -121,7 +121,7 @@ function ContactPage() {
             </div>
             <div>
               <label htmlFor="contact-subject" className="block text-sm font-semibold text-foreground">
-                {t("Objet", "Subject")}
+                {t("Objet", "الموضوع")}
               </label>
               <input
                 id="contact-subject"
@@ -133,7 +133,7 @@ function ContactPage() {
             </div>
             <div>
               <label htmlFor="contact-message" className="block text-sm font-semibold text-foreground">
-                {t("Message *", "Message *")}
+                {t("Message *", "الرسالة *")}
               </label>
               <textarea
                 id="contact-message"
@@ -148,7 +148,7 @@ function ContactPage() {
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
               <Send className="h-4 w-4" />
-              {t("Envoyer", "Send")}
+              {t("Envoyer", "إرسال")}
             </button>
           </form>
         </div>

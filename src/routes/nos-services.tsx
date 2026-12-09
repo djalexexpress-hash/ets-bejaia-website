@@ -31,10 +31,10 @@ function NosServicesPage() {
   return (
     <div>
       <PageBanner
-        title={t("Nos services", "Our Services")}
+        title={t("Nos services", "خدماتنا")}
         subtitle={t(
           "E.T.U.C Chlef offre plusieurs services dans son activité principale de transport de voyageurs et ses activités annexes.",
-          "E.T.U.C Chlef offers passenger transport alongside commercial fleet and facility services."
+          "تقدم مؤسسة النقل الحضري بالشلف عدة خدمات في نشاطها الرئيسي لنقل المسافرين وأنشطتها الملحقة."
         )}
       />
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -45,10 +45,10 @@ function NosServicesPage() {
                 {renderIcon(service.icon)}
               </div>
               <h2 className="mt-5 font-display text-xl font-bold text-primary">
-                {t(service.titleFr, service.titleEn)}
+                {t(service.titleFr, service.titleAr)}
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                {t(service.descFr, service.descEn)}
+                {t(service.descFr, service.descAr)}
               </p>
             </article>
           ))}
@@ -57,17 +57,17 @@ function NosServicesPage() {
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-surface p-6">
           <div>
             <h3 className="font-display text-lg font-bold text-primary">
-              {t("Tarifs des activités annexes", "Ancillary service rates")}
+              {t("Tarifs des activités annexes", "تعريفات الأنشطة الملحقة")}
             </h3>
             <p className="text-sm text-muted-foreground">
-              {t("Consultez les conditions tarifaires pour la publicité, le parking et la location de bus.", "View rate conditions for advertising, depot parking, and bus charter.")}
+              {t("Consultez les conditions tarifaires pour la publicité, le parking et la location de bus.", "اطلع على شروط التسعير للإشهار وتأجير الحافلات.")}
             </p>
           </div>
           <Link
             to="/tarifs-activites-annexes"
             className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
           >
-            {t("Voir les tarifs", "View rates")}
+            {t("Voir les tarifs", "عرض التعريفات")}
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

@@ -65,10 +65,10 @@ export function SiteHeader() {
 
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Navigation principale">
           <Link to="/" className={navLinkClass}>
-            {t("Accueil", "Home")}
+            {t("Accueil", "الرئيسية")}
           </Link>
           <Link to="/presentation" className={navLinkClass}>
-            {t("Présentation", "About")}
+            {t("Présentation", "تقديم")}
           </Link>
 
           <div
@@ -82,7 +82,7 @@ export function SiteHeader() {
               className={`${navLinkClass} inline-flex items-center gap-1 py-2`}
               aria-expanded={openMenu === "reseau"}
             >
-              {t("Le réseau", "Network")}
+              {t("Le réseau", "الشبكة")}
               <ChevronDown className="h-4 w-4" />
             </button>
             {openMenu === "reseau" && (
@@ -92,21 +92,21 @@ export function SiteHeader() {
                   onClick={() => setOpenMenu(null)}
                   className="block px-4 py-2 text-sm font-medium text-foreground hover:bg-surface hover:text-azure"
                 >
-                  {t("Notre réseau", "Our network")}
+                  {t("Notre réseau", "شبكتنا")}
                 </Link>
                 <Link
                   to="/horaires"
                   onClick={() => setOpenMenu(null)}
                   className="block px-4 py-2 text-sm font-medium text-foreground hover:bg-surface hover:text-azure"
                 >
-                  {t("Horaires", "Timetables")}
+                  {t("Horaires", "المواقيت")}
                 </Link>
                 <Link
                   to="/itineraires"
                   onClick={() => setOpenMenu(null)}
                   className="block px-4 py-2 text-sm font-medium text-foreground hover:bg-surface hover:text-azure"
                 >
-                  {t("Itinéraires et plans des lignes", "Routes & line maps")}
+                  {t("Itinéraires et plans des lignes", "المسارات ومخططات الخطوط")}
                 </Link>
               </div>
             )}
@@ -123,7 +123,7 @@ export function SiteHeader() {
               className={`${navLinkClass} inline-flex items-center gap-1 py-2`}
               aria-expanded={openMenu === "services"}
             >
-              {t("Nos services", "Services")}
+              {t("Nos services", "خدماتنا")}
               <ChevronDown className="h-4 w-4" />
             </button>
             {openMenu === "services" && (
@@ -133,33 +133,33 @@ export function SiteHeader() {
                   onClick={() => setOpenMenu(null)}
                   className="block px-4 py-2 text-sm font-medium text-foreground hover:bg-surface hover:text-azure"
                 >
-                  {t("Nos services", "Our services")}
+                  {t("Nos services", "خدماتنا")}
                 </Link>
                 <Link
                   to="/tarifs-activites-annexes"
                   onClick={() => setOpenMenu(null)}
                   className="block px-4 py-2 text-sm font-medium text-foreground hover:bg-surface hover:text-azure"
                 >
-                  {t("Tarifs des activités annexes", "Ancillary service rates")}
+                  {t("Tarifs des activités annexes", "تعريفات الأنشطة الملحقة")}
                 </Link>
               </div>
             )}
           </div>
 
           <Link to="/appels-doffres" className={navLinkClass}>
-            {t("Appels d'offres", "Tenders")}
+            {t("Appels d'offres", "المناقصات")}
           </Link>
           <Link to="/emploi" className={navLinkClass}>
-            {t("Emploi", "Jobs")}
+            {t("Emploi", "التوظيف")}
           </Link>
           <Link to="/actualite" className={navLinkClass}>
-            {t("Actualité", "News")}
+            {t("Actualité", "الأخبار")}
           </Link>
           <Link to="/galerie" className={navLinkClass}>
-            {t("Galerie", "Gallery")}
+            {t("Galerie", "معرض الصور")}
           </Link>
           <Link to="/contact" className={navLinkClass}>
-            {t("Contact", "Contact")}
+            {t("Contact", "اتصل بنا")}
           </Link>
         </nav>
 
@@ -169,14 +169,14 @@ export function SiteHeader() {
             className="hidden items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-semibold text-primary hover:bg-surface lg:inline-flex"
           >
             <UserRound className="h-4 w-4 text-azure" />
-            <span className="hidden xl:inline">{user ? t("Mon espace", "My area") : t("Espace membres", "Members area")}</span>
+            <span className="hidden xl:inline">{user ? t("Mon espace", "فضائي") : t("Espace membres", "فضاء الأعضاء")}</span>
           </Link>
           {user && (
             <button
               type="button"
               onClick={() => void signOut()}
               className="hidden h-9 w-9 items-center justify-center rounded-md border border-border text-primary hover:bg-surface lg:inline-flex"
-              aria-label={t("Se déconnecter", "Sign out")}
+              aria-label={t("Se déconnecter", "تسجيل الخروج")}
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -185,7 +185,7 @@ export function SiteHeader() {
             type="button"
             onClick={toggleLang}
             className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:bg-accent"
-            aria-label={t("Passer en anglais", "Switch to French")}
+            aria-label={t("Passer en anglais", "التبديل إلى الفرنسية")}
           >
             <Globe className="h-3.5 w-3.5 text-azure" />
             {lang === "fr" ? "EN" : "FR"}
@@ -206,48 +206,48 @@ export function SiteHeader() {
         <div className="border-t border-border bg-card px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-2">
             <Link to="/" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
-              {t("Accueil", "Home")}
+              {t("Accueil", "الرئيسية")}
             </Link>
             <Link to="/presentation" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
-              {t("Présentation", "About")}
+              {t("Présentation", "تقديم")}
             </Link>
             <Link to="/notre-reseau" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
-              {t("Le réseau", "Network")}
+              {t("Le réseau", "الشبكة")}
             </Link>
             <Link to="/horaires" onClick={() => setMobileOpen(false)} className="rounded-md pl-6 pr-3 py-1.5 text-sm text-muted-foreground hover:bg-surface hover:text-primary">
-              {t("Horaires", "Timetables")}
+              {t("Horaires", "المواقيت")}
             </Link>
             <Link to="/itineraires" onClick={() => setMobileOpen(false)} className="rounded-md pl-6 pr-3 py-1.5 text-sm text-muted-foreground hover:bg-surface hover:text-primary">
-              {t("Itinéraires et plans des lignes", "Routes & line maps")}
+              {t("Itinéraires et plans des lignes", "المسارات ومخططات الخطوط")}
             </Link>
             <Link to="/nos-services" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
-              {t("Nos services", "Services")}
+              {t("Nos services", "خدماتنا")}
             </Link>
             <Link to="/tarifs-activites-annexes" onClick={() => setMobileOpen(false)} className="rounded-md pl-6 pr-3 py-1.5 text-sm text-muted-foreground hover:bg-surface hover:text-primary">
-              {t("Tarifs des activités annexes", "Ancillary service rates")}
+              {t("Tarifs des activités annexes", "تعريفات الأنشطة الملحقة")}
             </Link>
             <Link to="/appels-doffres" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
-              {t("Appels d'offres", "Tenders")}
+              {t("Appels d'offres", "المناقصات")}
             </Link>
             <Link to="/emploi" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
-              {t("Emploi", "Jobs")}
+              {t("Emploi", "التوظيف")}
             </Link>
             <Link to="/actualite" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
-              {t("Actualité", "News")}
+              {t("Actualité", "الأخبار")}
             </Link>
             <Link to="/galerie" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
-              {t("Galerie", "Gallery")}
+              {t("Galerie", "معرض الصور")}
             </Link>
             <Link to={user ? "/espace-employe" : "/auth"} onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
-              {user ? t("Mon espace", "My area") : t("Espace membres", "Members area")}
+              {user ? t("Mon espace", "فضائي") : t("Espace membres", "فضاء الأعضاء")}
             </Link>
             {user && (
               <button type="button" onClick={() => { setMobileOpen(false); void signOut(); }} className="rounded-md px-3 py-2 text-left font-semibold text-primary hover:bg-surface">
-                {t("Se déconnecter", "Sign out")}
+                {t("Se déconnecter", "تسجيل الخروج")}
               </button>
             )}
             <Link to="/contact" onClick={() => setMobileOpen(false)} className="rounded-md px-3 py-2 font-semibold text-primary hover:bg-surface">
-              {t("Contact", "Contact")}
+              {t("Contact", "اتصل بنا")}
             </Link>
           </div>
         </div>

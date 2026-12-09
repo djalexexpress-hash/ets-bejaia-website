@@ -24,10 +24,10 @@ function AppelsDoffresPage() {
   return (
     <div>
       <PageBanner
-        title={t("Appels d'offres", "Public Tenders")}
+        title={t("Appels d'offres", "المناقصات")}
         subtitle={t(
           "Avis d'appels d'offres nationaux, consultations et attributions de marchés de l'établissement.",
-          "National tenders, procurement notices, and contract awards."
+          "المناقصات الوطنية وإعلانات الاستشارة ومنح الصفقات."
         )}
       />
       <section className="mx-auto max-w-7xl space-y-4 px-4 py-14 sm:px-6 lg:px-8">
@@ -45,11 +45,11 @@ function AppelsDoffresPage() {
                 <span className="text-muted-foreground">{tender.date}</span>
               </div>
               <h2 className="font-display text-lg font-bold text-primary">
-                {t(tender.titleFr, tender.titleEn)}
+                {t(tender.titleFr, tender.titleAr)}
               </h2>
             </div>
             <span className="self-start rounded-full bg-surface px-3.5 py-1 text-xs font-bold text-primary sm:self-center">
-              {t(tender.statusFr, tender.statusEn)}
+              {t(tender.statusFr, tender.statusAr)}
             </span>
           </article>
         ))}

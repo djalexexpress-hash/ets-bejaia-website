@@ -52,7 +52,7 @@ function HrWorkspacePage() {
       toast.success(success);
       await refetch();
     } catch {
-      toast.error(t("L’action n’a pas pu être effectuée.", "The action could not be completed."));
+      toast.error(t("L’action n’a pas pu être effectuée.", "تعذّر إتمام العملية."));
     } finally {
       setBusyId("");
     }
@@ -64,24 +64,24 @@ function HrWorkspacePage() {
       const { url } = await getCvUrl({ data: { id } });
       window.open(url, "_blank", "noopener,noreferrer");
     } catch {
-      toast.error(t("Le CV n’a pas pu être ouvert.", "The CV could not be opened."));
+      toast.error(t("Le CV n’a pas pu être ouvert.", "تعذّر فتح السيرة الذاتية."));
     } finally {
       setBusyId("");
     }
   }
 
   const tabs: { id: Tab; label: string; count: number; icon: typeof Users }[] = [
-    { id: "accounts", label: t("Comptes membres", "Member accounts"), count: data?.accounts.length ?? 0, icon: Users },
-    { id: "applications", label: t("Candidatures", "Applications"), count: data?.applications.length ?? 0, icon: BriefcaseBusiness },
-    { id: "requests", label: t("Demandes internes", "Internal requests"), count: data?.requests.length ?? 0, icon: FileText },
+    { id: "accounts", label: t("Comptes membres", "حسابات الأعضاء"), count: data?.accounts.length ?? 0, icon: Users },
+    { id: "applications", label: t("Candidatures", "الترشحات"), count: data?.applications.length ?? 0, icon: BriefcaseBusiness },
+    { id: "requests", label: t("Demandes internes", "الطلبات الداخلية"), count: data?.requests.length ?? 0, icon: FileText },
   ];
 
   return (
     <div>
-      <PageBanner title={t("Administration RH", "HR administration")} subtitle={t("Validez les membres et traitez les candidatures et demandes internes.", "Approve members and process applications and internal requests.")} />
+      <PageBanner title={t("Administration RH", "إدارة الموارد البشرية")} subtitle={t("Validez les membres et traitez les candidatures et demandes internes.", "قبول الأعضاء ومعالجة الترشحات والطلبات الداخلية.")} />
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        {isLoading ? <p className="text-center text-muted-foreground">{t("Chargement…", "Loading…")}</p> : error || !data ? (
-          <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 p-6 text-center"><h2 className="font-display text-xl font-bold text-destructive">{t("Accès réservé aux RH", "HR access only")}</h2><p className="mt-2 text-sm text-muted-foreground">{t("Votre compte ne dispose pas des droits nécessaires pour consulter cet espace.", "Your account does not have the permissions required to view this area.")}</p></div>
+        {isLoading ? <p className="text-center text-muted-foreground">{t("Chargement…", "جارٍ التحميل…")}</p> : error || !data ? (
+          <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 p-6 text-center"><h2 className="font-display text-xl font-bold text-destructive">{t("Accès réservé aux RH", "وصول خاص بالموارد البشرية")}</h2><p className="mt-2 text-sm text-muted-foreground">{t("Votre compte ne dispose pas des droits nécessaires pour consulter cet espace.", "لا يملك حسابك الصلاحيات اللازمة لعرض هذا الفضاء.")}</p></div>
         ) : (
           <>
             <div className="mb-8 grid gap-3 sm:grid-cols-3">
@@ -89,32 +89,32 @@ function HrWorkspacePage() {
             </div>
 
             {tab === "accounts" && <div className="space-y-4">
-              {data.accounts.length === 0 ? <Empty text={t("Aucun compte membre.", "No member accounts.")} /> : data.accounts.map((account) => (
+              {data.accounts.length === 0 ? <Empty text={t("Aucun compte membre.", "لا توجد حسابات أعضاء.")} /> : data.accounts.map((account) => (
                 <article key={account.user_id} className="flex flex-col justify-between gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center">
-                  <div><p className="font-semibold text-primary">{account.email}</p><p className="mt-1 text-xs text-muted-foreground">{t("Inscrit le", "Registered on")} {new Date(account.created_at).toLocaleDateString("fr-FR")}</p><div className="mt-2"><RequestStatusBadge status={account.status} /></div></div>
-                  {account.status === "pending" && <div className="flex gap-2"><Button size="sm" disabled={busyId === account.user_id} onClick={() => void runAction(account.user_id, () => reviewAccount({ data: { userId: account.user_id, status: "approved" } }), t("Compte validé.", "Account approved."))}><Check className="h-4 w-4" />{t("Valider", "Approve")}</Button><Button size="sm" variant="outline" disabled={busyId === account.user_id} onClick={() => void runAction(account.user_id, () => reviewAccount({ data: { userId: account.user_id, status: "rejected" } }), t("Compte refusé.", "Account rejected."))}><X className="h-4 w-4" />{t("Refuser", "Reject")}</Button></div>}
+                  <div><p className="font-semibold text-primary">{account.email}</p><p className="mt-1 text-xs text-muted-foreground">{t("Inscrit le", "تاريخ التسجيل")} {new Date(account.created_at).toLocaleDateString("fr-FR")}</p><div className="mt-2"><RequestStatusBadge status={account.status} /></div></div>
+                  {account.status === "pending" && <div className="flex gap-2"><Button size="sm" disabled={busyId === account.user_id} onClick={() => void runAction(account.user_id, () => reviewAccount({ data: { userId: account.user_id, status: "approved" } }), t("Compte validé.", "تم قبول الحساب."))}><Check className="h-4 w-4" />{t("Valider", "قبول")}</Button><Button size="sm" variant="outline" disabled={busyId === account.user_id} onClick={() => void runAction(account.user_id, () => reviewAccount({ data: { userId: account.user_id, status: "rejected" } }), t("Compte refusé.", "تم رفض الحساب."))}><X className="h-4 w-4" />{t("Refuser", "رفض")}</Button></div>}
                 </article>
               ))}
             </div>}
 
             {tab === "applications" && <div className="space-y-4">
-              {data.applications.length === 0 ? <Empty text={t("Aucune candidature reçue.", "No applications received.")} /> : data.applications.map((application) => (
+              {data.applications.length === 0 ? <Empty text={t("Aucune candidature reçue.", "لم يتم استلام أي ترشح.")} /> : data.applications.map((application) => (
                 <article key={application.id} className="rounded-xl border border-border bg-card p-5">
                   <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><div><h2 className="font-display text-lg font-bold text-primary">{application.full_name}</h2><p className="mt-1 font-medium text-azure">{application.position_title}</p><p className="mt-2 text-sm text-muted-foreground">{application.email} · {application.phone}</p></div><RequestStatusBadge status={application.status} /></div>
                   {application.message && <p className="mt-4 whitespace-pre-wrap rounded-lg bg-surface p-3 text-sm text-muted-foreground">{application.message}</p>}
-                  <div className="mt-4 flex flex-wrap items-center gap-3"><Button size="sm" variant="outline" disabled={busyId === application.id} onClick={() => void openCv(application.id)}><Download className="h-4 w-4" />{t("Ouvrir le CV", "Open CV")}</Button><select aria-label={t("Statut de la candidature", "Application status")} value={application.status} disabled={busyId === application.id} onChange={(event) => void runAction(application.id, () => reviewApplication({ data: { id: application.id, status: event.target.value as typeof APPLICATION_STATUSES[number] } }), t("Candidature mise à jour.", "Application updated."))} className="rounded-lg border border-input bg-background px-3 py-2 text-sm">{APPLICATION_STATUSES.map((status) => <option key={status} value={status}>{status === "new" ? t("Nouvelle", "New") : status === "reviewed" ? t("Examinée", "Reviewed") : status === "contacted" ? t("Contacté", "Contacted") : t("Refusée", "Rejected")}</option>)}</select><span className="text-xs text-muted-foreground">{new Date(application.created_at).toLocaleDateString("fr-FR")}</span></div>
+                  <div className="mt-4 flex flex-wrap items-center gap-3"><Button size="sm" variant="outline" disabled={busyId === application.id} onClick={() => void openCv(application.id)}><Download className="h-4 w-4" />{t("Ouvrir le CV", "فتح السيرة الذاتية")}</Button><select aria-label={t("Statut de la candidature", "حالة الترشح")} value={application.status} disabled={busyId === application.id} onChange={(event) => void runAction(application.id, () => reviewApplication({ data: { id: application.id, status: event.target.value as typeof APPLICATION_STATUSES[number] } }), t("Candidature mise à jour.", "تم تحديث الترشح."))} className="rounded-lg border border-input bg-background px-3 py-2 text-sm">{APPLICATION_STATUSES.map((status) => <option key={status} value={status}>{status === "new" ? t("Nouvelle", "جديد") : status === "reviewed" ? t("Examinée", "تمت الدراسة") : status === "contacted" ? t("Contacté", "تم الاتصال") : t("Refusée", "مرفوض")}</option>)}</select><span className="text-xs text-muted-foreground">{new Date(application.created_at).toLocaleDateString("fr-FR")}</span></div>
                 </article>
               ))}
             </div>}
 
             {tab === "requests" && <div className="space-y-4">
-              {data.requests.length === 0 ? <Empty text={t("Aucune demande interne reçue.", "No internal requests received.")} /> : data.requests.map((request) => (
+              {data.requests.length === 0 ? <Empty text={t("Aucune demande interne reçue.", "لم يتم استلام أي طلب داخلي.")} /> : data.requests.map((request) => (
                 <article key={request.id} className="rounded-xl border border-border bg-card p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-display text-lg font-bold text-primary">{request.request_type === "leave" ? t("Demande de congé", "Leave request") : t("Certificat de travail", "Work certificate")}</h2><p className="mt-1 text-sm text-muted-foreground">{request.email}</p></div><RequestStatusBadge status={request.status} /></div>
-                  {request.start_date && <p className="mt-3 text-sm font-medium">{t("Du", "From")} {request.start_date} {t("au", "to")} {request.end_date}</p>}
+                  <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-display text-lg font-bold text-primary">{request.request_type === "leave" ? t("Demande de congé", "طلب عطلة") : t("Certificat de travail", "شهادة عمل")}</h2><p className="mt-1 text-sm text-muted-foreground">{request.email}</p></div><RequestStatusBadge status={request.status} /></div>
+                  {request.start_date && <p className="mt-3 text-sm font-medium">{t("Du", "من")} {request.start_date} {t("au", "إلى")} {request.end_date}</p>}
                   {request.details && <p className="mt-3 whitespace-pre-wrap rounded-lg bg-surface p-3 text-sm text-muted-foreground">{request.details}</p>}
-                  <textarea aria-label={t("Réponse au demandeur", "Reply to requester")} value={notes[request.id] ?? request.admin_note} onChange={(event) => setNotes((current) => ({ ...current, [request.id]: event.target.value }))} maxLength={2000} rows={2} placeholder={t("Réponse ou précision pour l’employé…", "Reply or details for the employee…")} className="mt-4 w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" />
-                  <div className="mt-3 flex flex-wrap gap-2">{(["in_review", "approved", "rejected"] as const).map((status) => <Button key={status} size="sm" variant={status === "rejected" ? "outline" : "default"} disabled={busyId === request.id} onClick={() => void runAction(request.id, () => reviewRequest({ data: { id: request.id, status, adminNote: notes[request.id] ?? request.admin_note } }), t("Demande mise à jour.", "Request updated."))}>{status === "in_review" ? t("Mettre en cours", "Mark in review") : status === "approved" ? <><Check className="h-4 w-4" />{t("Accepter", "Approve")}</> : <><X className="h-4 w-4" />{t("Refuser", "Reject")}</>}</Button>)}</div>
+                  <textarea aria-label={t("Réponse au demandeur", "الرد على صاحب الطلب")} value={notes[request.id] ?? request.admin_note} onChange={(event) => setNotes((current) => ({ ...current, [request.id]: event.target.value }))} maxLength={2000} rows={2} placeholder={t("Réponse ou précision pour l’employé…", "رد أو تفاصيل للموظف…")} className="mt-4 w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" />
+                  <div className="mt-3 flex flex-wrap gap-2">{(["in_review", "approved", "rejected"] as const).map((status) => <Button key={status} size="sm" variant={status === "rejected" ? "outline" : "default"} disabled={busyId === request.id} onClick={() => void runAction(request.id, () => reviewRequest({ data: { id: request.id, status, adminNote: notes[request.id] ?? request.admin_note } }), t("Demande mise à jour.", "تم تحديث الطلب."))}>{status === "in_review" ? t("Mettre en cours", "قيد المعالجة") : status === "approved" ? <><Check className="h-4 w-4" />{t("Accepter", "قبول")}</> : <><X className="h-4 w-4" />{t("Refuser", "رفض")}</>}</Button>)}</div>
                 </article>
               ))}
             </div>}

@@ -15,7 +15,7 @@ export function PageBanner({ title, subtitle }: PageBannerProps) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-1.5 text-xs font-medium text-primary-foreground/75">
           <Link to="/" className="hover:text-primary-foreground">
-            {t("Accueil", "Home")}
+            {t("Accueil", "الرئيسية")}
           </Link>
           <ChevronRight className="h-3.5 w-3.5" />
           <span>{title}</span>

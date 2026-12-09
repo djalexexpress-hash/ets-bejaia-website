@@ -24,21 +24,21 @@ function NotreReseauPage() {
   return (
     <div>
       <PageBanner
-        title={t("Notre réseau", "Our Network")}
+        title={t("Notre réseau", "شبكتنا")}
         subtitle={t(
           "Actuellement, l'entreprise dispose d'une flotte de 48 bus en service pour assurer un service permanent réparti sur 12 lignes.",
-          "Currently operating 48 active buses delivering continuous daily service across 12 lines."
+          "تشغّل المؤسسة حالياً 48 حافلة لضمان خدمة يومية دائمة عبر 12 خطاً."
         )}
       />
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-wrap gap-3">
           <Link to="/horaires" className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
             <Clock className="h-4 w-4" />
-            {t("Consulter les horaires", "View timetables")}
+            {t("Consulter les horaires", "عرض المواقيت")}
           </Link>
           <Link to="/itineraires" className="inline-flex items-center gap-2 rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-surface">
             <MapPin className="h-4 w-4" />
-            {t("Itinéraires et plans des lignes", "Routes & line maps")}
+            {t("Itinéraires et plans des lignes", "المسارات ومخططات الخطوط")}
           </Link>
         </div>
 
@@ -55,13 +55,13 @@ function NotreReseauPage() {
                 </span>
               </div>
               <h2 className="mt-4 font-display text-lg font-bold text-primary">
-                {t(line.nameFr, line.nameEn)}
+                {t(line.nameFr, line.nameAr)}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
                 {line.terminusA} <ArrowRight className="inline h-3.5 w-3.5" /> {line.terminusB}
               </p>
               <p className="mt-3 text-xs font-semibold text-azure">
-                {t("Fréquence :", "Frequency:")} {t(line.frequency, "To be confirmed")}
+                {t("Fréquence :", "التواتر:")} {t(line.frequency, "سيتم تأكيده")}
               </p>
             </article>
           ))}

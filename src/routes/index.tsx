@@ -85,11 +85,11 @@ function Index() {
               className="pointer-events-none absolute inset-0 hidden h-full w-full scale-110 object-cover opacity-35 blur-2xl sm:block"
             />
             <h1 className="sr-only">
-              {t(currentSlide.headlineFr, currentSlide.headlineEn)}
+              {t(currentSlide.headlineFr, currentSlide.headlineAr)}
             </h1>
             <img
               src={currentSlide.image}
-              alt={t(currentSlide.headlineFr, currentSlide.headlineEn)}
+              alt={t(currentSlide.headlineFr, currentSlide.headlineAr)}
               className="relative z-10 max-h-[580px] w-full object-contain"
             />
           </div>
@@ -97,17 +97,17 @@ function Index() {
           <div className="relative h-[380px] w-full sm:h-[480px] lg:h-[580px]">
             <img
               src={currentSlide.image}
-              alt={t(currentSlide.headlineFr, currentSlide.headlineEn)}
+              alt={t(currentSlide.headlineFr, currentSlide.headlineAr)}
               className="h-full w-full object-cover object-center transition-opacity duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-navy-deep/30 via-transparent to-navy-deep/20" />
             <div className="absolute inset-y-0 left-0 flex w-full items-center">
               <div className="hero-chevron-band w-[88%] max-w-2xl py-8 pl-6 pr-16 sm:w-[70%] sm:py-12 sm:pl-12 sm:pr-24 lg:pl-20">
                 <h1 className="font-display text-2xl font-extrabold uppercase tracking-tight text-primary sm:text-4xl lg:text-[2.6rem] lg:leading-tight">
-                  {t(currentSlide.headlineFr, currentSlide.headlineEn)}
+                  {t(currentSlide.headlineFr, currentSlide.headlineAr)}
                 </h1>
                 <p className="mt-2.5 max-w-md text-sm font-medium text-foreground/85 sm:text-base">
-                  {t(currentSlide.subFr, currentSlide.subEn)}
+                  {t(currentSlide.subFr, currentSlide.subAr)}
                 </p>
               </div>
             </div>
@@ -117,7 +117,7 @@ function Index() {
         <button
           type="button"
           onClick={prevSlide}
-          aria-label={t("Diapositive précédente", "Previous slide")}
+          aria-label={t("Diapositive précédente", "الشريحة السابقة")}
           className="absolute left-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-background/85 text-primary shadow-md transition-colors hover:bg-background"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -125,7 +125,7 @@ function Index() {
         <button
           type="button"
           onClick={nextSlide}
-          aria-label={t("Diapositive suivante", "Next slide")}
+          aria-label={t("Diapositive suivante", "الشريحة التالية")}
           className="absolute right-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-background/85 text-primary shadow-md transition-colors hover:bg-background"
         >
           <ChevronRight className="h-5 w-5" />
@@ -153,13 +153,13 @@ function Index() {
             <h2 className="section-heading-rule font-display text-2xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
               {t(
                 `${SITE_BRAND.name} EN CHIFFRE & EN IMAGE`,
-                `${SITE_BRAND.name} IN FIGURES & PICTURES`
+                `${SITE_BRAND.name} بالأرقام والصور`
               )}
             </h2>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground">
               {t(
                 `${SITE_BRAND.name} est un établissement public à caractère industriel et commercial (EPIC), dont la mission est déterminée au cahier des charges de sujétions de service public annexé au décret exécutif N° 10-91 du 14 Mars 2010 fixant le statut type de l'établissement public de transport urbain et suburbain et le décret exécutif N° 10-92 du 14 Mars 2010 portant création d'établissements publics de transport urbain et suburbain.`,
-                `${SITE_BRAND.name} is a public industrial and commercial establishment (EPIC) created under Executive Decrees No. 10-91 and No. 10-92 of March 14, 2010 to operate urban and suburban public bus services.`
+                `${SITE_BRAND.name} مؤسسة عمومية ذات طابع صناعي وتجاري، تحدد مهامها دفتر شروط تبعات الخدمة العمومية الملحق بالمرسوم التنفيذي رقم 10-91 المؤرخ في 14 مارس 2010 والمرسوم التنفيذي رقم 10-92 المتضمن إنشاء مؤسسات عمومية للنقل الحضري وشبه الحضري.`
               )}
             </p>
 
@@ -173,7 +173,7 @@ function Index() {
                     {stat.value}
                   </p>
                   <p className="mt-1 text-sm font-medium text-muted-foreground">
-                    {t(stat.labelFr, stat.labelEn)}
+                    {t(stat.labelFr, stat.labelAr)}
                   </p>
                 </div>
               ))}
@@ -184,18 +184,18 @@ function Index() {
             <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-md">
               <img
                 src={SITE_BRAND.fleetPhotoUrl}
-                alt={t("Flotte de bus E.T.U.C Chlef", "E.T.U.C Chlef bus fleet")}
+                alt={t("Flotte de bus E.T.U.C Chlef", "أسطول حافلات مؤسسة النقل الحضري بالشلف")}
                 className="aspect-[4/3] w-full object-cover"
               />
               <div className="flex items-center justify-between bg-primary px-5 py-3.5 text-sm text-primary-foreground">
                 <span className="font-semibold">
-                  {t("Service public de proximité", "Daily civic transit")}
+                  {t("Service public de proximité", "خدمة عمومية جوارية")}
                 </span>
                 <Link
                   to="/presentation"
                   className="inline-flex items-center gap-1 font-semibold underline underline-offset-4 hover:opacity-90"
                 >
-                  {t("En savoir plus", "Learn more")}
+                  {t("En savoir plus", "اعرف المزيد")}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -210,12 +210,12 @@ function Index() {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="section-heading-rule font-display text-2xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
-                {t("NOS SERVICES", "OUR SERVICES")}
+                {t("NOS SERVICES", "خدماتنا")}
               </h2>
               <p className="mt-4 max-w-2xl text-base text-muted-foreground">
                 {t(
                   "Au-delà du transport public de voyageurs, l'établissement propose des prestations dédiées aux entreprises et partenaires.",
-                  "Alongside passenger transport, we provide commercial services tailored to businesses and institutions."
+                  "إلى جانب نقل المسافرين، تقدم المؤسسة خدمات موجهة للشركات والشركاء."
                 )}
               </p>
             </div>
@@ -223,7 +223,7 @@ function Index() {
               to="/nos-services"
               className="inline-flex items-center gap-2 self-start rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:self-auto"
             >
-              {t("Tous nos services", "All services")}
+              {t("Tous nos services", "جميع خدماتنا")}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -238,10 +238,10 @@ function Index() {
                   <ServiceIcon icon={service.icon} />
                 </div>
                 <h3 className="mt-5 font-display text-lg font-bold text-primary">
-                  {t(service.titleFr, service.titleEn)}
+                  {t(service.titleFr, service.titleAr)}
                 </h3>
                 <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
-                  {t(service.descFr, service.descEn)}
+                  {t(service.descFr, service.descAr)}
                 </p>
               </article>
             ))}
@@ -254,12 +254,12 @@ function Index() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="section-heading-rule font-display text-2xl font-extrabold uppercase tracking-tight text-primary sm:text-3xl">
-              {t("PLAN DE LIGNES", "LINE NETWORK")}
+              {t("PLAN DE LIGNES", "مخطط الخطوط")}
             </h2>
             <p className="mt-4 max-w-2xl text-base text-muted-foreground">
               {t(
                 `Actuellement, l'entreprise dispose d'une flotte de ${NETWORK.buses} bus en service pour assurer un service permanent à ses clients répartis sur ${NETWORK.lines} lignes.`,
-                `Currently, the company operates a fleet of ${NETWORK.buses} active buses providing continuous daily service across ${NETWORK.lines} lines.`
+                `تمتلك المؤسسة حالياً أسطولاً من ${NETWORK.buses} حافلة في الخدمة لضمان خدمة دائمة لزبائنها عبر ${NETWORK.lines} خطاً.`
               )}
             </p>
           </div>
@@ -269,14 +269,14 @@ function Index() {
               className="inline-flex items-center gap-2 rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-surface"
             >
               <Clock className="h-4 w-4" />
-              {t("Voir les horaires", "View timetables")}
+              {t("Voir les horaires", "عرض المواقيت")}
             </Link>
             <Link
               to="/itineraires"
               className="inline-flex items-center gap-2 rounded-lg bg-azure px-4 py-2 text-sm font-semibold text-azure-foreground transition-colors hover:bg-azure/90"
             >
               <RouteIcon className="h-4 w-4" />
-              {t("Itinéraires complets", "Full routes")}
+              {t("Itinéraires complets", "المسارات الكاملة")}
             </Link>
           </div>
         </div>
@@ -293,7 +293,7 @@ function Index() {
                   : "border border-border bg-surface text-primary hover:bg-accent"
               }`}
             >
-              {t(line.nameFr, line.nameEn)}
+              {t(line.nameFr, line.nameAr)}
             </button>
           ))}
         </div>
@@ -306,14 +306,14 @@ function Index() {
                   {activeLine.code}
                 </span>
                 <h3 className="font-display text-xl font-bold text-primary">
-                  {t(activeLine.nameFr, activeLine.nameEn)}
+                  {t(activeLine.nameFr, activeLine.nameAr)}
                 </h3>
               </div>
 
               <div className="grid grid-cols-3 gap-3 rounded-xl bg-surface p-4 text-sm">
                 <div>
                   <span className="block text-xs text-muted-foreground">
-                    {t("Premier départ", "First bus")}
+                    {t("Premier départ", "أول انطلاق")}
                   </span>
                   <strong className="font-display text-base text-primary">
                     {activeLine.firstBus}
@@ -321,7 +321,7 @@ function Index() {
                 </div>
                 <div>
                   <span className="block text-xs text-muted-foreground">
-                    {t("Dernier départ", "Last bus")}
+                    {t("Dernier départ", "آخر انطلاق")}
                   </span>
                   <strong className="font-display text-base text-primary">
                     {activeLine.lastBus}
@@ -329,17 +329,17 @@ function Index() {
                 </div>
                 <div>
                   <span className="block text-xs text-muted-foreground">
-                    {t("Fréquence", "Frequency")}
+                    {t("Fréquence", "التواتر")}
                   </span>
                   <strong className="font-display text-base text-primary">
-                    {t(activeLine.frequency, "To be confirmed")}
+                    {t(activeLine.frequency, "سيتم تأكيده")}
                   </strong>
                 </div>
               </div>
 
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  {t("Arrêts principaux", "Main stops")}
+                  {t("Arrêts principaux", "المحطات الرئيسية")}
                 </h4>
                 <ol className="mt-3 flex flex-wrap items-center gap-2">
                   {activeLine.stops.map((stop, idx) => (
@@ -364,13 +364,13 @@ function Index() {
                 </div>
                 <div>
                   <h4 className="font-display text-base font-bold text-primary">
-                    {t("Correspondance", "Connection")}
+                    {t("Correspondance", "الربط")}
                   </h4>
                   <p className="mt-1 text-lg font-semibold text-foreground">
-                    {t(activeLine.correspondenceFr, activeLine.correspondenceEn)}
+                    {t(activeLine.correspondenceFr, activeLine.correspondenceAr)}
                   </p>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    {t("Point de correspondance indiqué pour cette ligne.", "Connection point indicated for this line.")}
+                    {t("Point de correspondance indiqué pour cette ligne.", "نقطة الربط المحددة لهذا الخط.")}
                   </p>
                 </div>
               </div>
