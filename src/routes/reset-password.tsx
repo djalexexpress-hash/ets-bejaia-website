@@ -50,7 +50,9 @@ function ResetPasswordPage() {
     const { error: updateError } = await supabase.auth.updateUser({ password });
     setLoading(false);
     if (updateError) {
-      setError(t("Le mot de passe n’a pas pu être modifié. Utilisez un lien récent.", "تعذّر تغيير كلمة المرور. يرجى استخدام رابط حديث."));
+      setError(updateError.code === "weak_password"
+        ? t("Ce mot de passe est trop courant et facile à deviner. Choisissez-en un plus original (mélangez lettres, chiffres et symboles).", "كلمة المرور هذه شائعة جداً وسهلة التخمين. اختر كلمة مرور أقوى (امزج الحروف والأرقام والرموز).")
+        : t("Le mot de passe n’a pas pu être modifié. Utilisez un lien récent.", "تعذّر تغيير كلمة المرور. يرجى استخدام رابط حديث."));
       return;
     }
     toast.success(t("Votre mot de passe a été modifié.", "تم تغيير كلمة المرور."));
