@@ -1,13 +1,14 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { CalendarDays, FileBadge, Send, ShieldCheck } from "lucide-react";
+import { CalendarDays, Download, FileBadge, LoaderCircle, Send, ShieldCheck } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { RequestStatusBadge } from "@/components/RequestStatusBadge";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/LanguageContext";
 import { createEmployeeRequest, getMemberWorkspace } from "@/lib/member.functions";
+import { getApprovedLeaveDocument } from "@/lib/leave.functions";
 import { employeeRequestSchema } from "@/lib/request-schemas";
 
 export const Route = createFileRoute("/_authenticated/espace-employe")({
@@ -23,6 +24,81 @@ export const Route = createFileRoute("/_authenticated/espace-employe")({
   }),
   component: EmployeeWorkspacePage,
 });
+
+function downloadBlob(blob: Blob, filename: string) {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+
+async function deliverFile(blob: Blob, filename: string) {
+  const file = new File([blob], filename, { type: blob.type });
+  const touch = window.matchMedia("(pointer: coarse)").matches;
+  if (touch && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: filename });
+      return;
+    } catch (error) {
+      if ((error as DOMException).name === "AbortError") return;
+    }
+  }
+  downloadBlob(blob, filename);
+}
+
+function ApprovedLeavePdf({ requestId }: { requestId: string }) {
+  const { t } = useLanguage();
+  const getDocument = useServerFn(getApprovedLeaveDocument);
+  const [documentFile, setDocumentFile] = useState<{ blob: Blob; fileName: string } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    setDocumentFile(null);
+    setFailed(false);
+
+    void getDocument({ data: { id: requestId } }).then((result) => {
+      const binary = window.atob(result.contentBase64);
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+      if (active) setDocumentFile({
+        blob: new Blob([bytes], { type: "application/pdf" }),
+        fileName: result.fileName,
+      });
+    }).catch(() => {
+      if (active) setFailed(true);
+    });
+
+    return () => { active = false; };
+  }, [getDocument, requestId, retry]);
+
+  if (failed) {
+    return <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-destructive">
+      <span>{t("Le PDF n’a pas pu être préparé.", "تعذّر تحضير ملف PDF.")}</span>
+      <Button type="button" size="sm" variant="outline" onClick={() => setRetry((value) => value + 1)}>{t("Réessayer", "إعادة المحاولة")}</Button>
+    </div>;
+  }
+
+  return <Button
+    type="button"
+    size="sm"
+    variant="outline"
+    className="mt-4"
+    disabled={!documentFile}
+    onClick={() => {
+      if (!documentFile) return;
+      void deliverFile(documentFile.blob, documentFile.fileName).catch(() => setFailed(true));
+    }}
+  >
+    {documentFile ? <Download className="h-4 w-4" /> : <LoaderCircle className="h-4 w-4 animate-spin" />}
+    {documentFile ? t("Télécharger le PDF", "تحميل ملف PDF") : t("Préparation du PDF…", "جارٍ تحضير ملف PDF…")}
+  </Button>;
+}
 
 function EmployeeWorkspacePage() {
   const { t } = useLanguage();
@@ -103,6 +179,7 @@ function EmployeeWorkspacePage() {
                         {request.start_date && <p className="mt-3 text-sm text-foreground">{t("Du", "من")} {request.start_date} {t("au", "إلى")} {request.end_date}</p>}
                         {request.details && <p className="mt-2 whitespace-pre-wrap text-sm text-muted-foreground">{request.details}</p>}
                         {request.admin_note && <p className="mt-3 rounded-lg bg-surface p-3 text-sm"><strong>{t("Réponse RH :", "رد الموارد البشرية:")}</strong> {request.admin_note}</p>}
+                        {request.request_type === "leave" && request.status === "approved" && <ApprovedLeavePdf requestId={request.id} />}
                         <p className="mt-3 text-xs text-muted-foreground">{new Date(request.created_at).toLocaleDateString("fr-FR")}</p>
                       </article>
                     ))}
