@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { BriefcaseBusiness, Clock, FileText, Search, ShieldCheck, Users } from "lucide-react";
+import { BriefcaseBusiness, Clock, FileText, KeyRound, LayoutDashboard, Search, ShieldCheck, UserCog, Users } from "lucide-react";
 import { toast } from "sonner";
 import { PageBanner } from "@/components/PageBanner";
 import { RequestStatusBadge } from "@/components/RequestStatusBadge";
@@ -22,9 +22,10 @@ function SuperAdminPage() {
   const { data, isLoading, error, refetch } = useQuery({ queryKey: ["super-admin"], queryFn: () => load() });
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState("");
+  const [section, setSection] = useState<"overview" | "users" | "pending" | "permissions">("overview");
 
   const roleLabel = (r: string) => r === "employee" ? t("Employé", "موظف") : r === "hr" ? t("RH", "الموارد البشرية") : t("Super admin", "مدير عام");
-  const users = useMemo(() => (data?.users ?? []).filter((u) => u.email.toLowerCase().includes(query.toLowerCase())), [data, query]);
+  const users = useMemo(() => (data?.users ?? []).filter((u) => u.email.toLowerCase().includes(query.toLowerCase()) && (section !== "pending" || u.status === "pending")), [data, query, section]);
 
   async function run(id: string, fn: () => Promise<unknown>) {
     setBusy(id);
@@ -40,6 +41,13 @@ function SuperAdminPage() {
     { label: t("Demandes ouvertes", "طلبات مفتوحة"), value: `${data.stats.openRequests} / ${data.stats.requests}`, icon: FileText },
   ] : [];
 
+  const nav = [
+    { id: "overview" as const, label: t("Vue d’ensemble", "نظرة عامة"), icon: LayoutDashboard, count: undefined },
+    { id: "users" as const, label: t("Utilisateurs et rôles", "المستخدمون والأدوار"), icon: Users, count: data?.stats.users },
+    { id: "pending" as const, label: t("Comptes en attente", "حسابات قيد الانتظار"), icon: Clock, count: data?.stats.pending },
+    { id: "permissions" as const, label: t("Permissions", "الصلاحيات"), icon: KeyRound, count: undefined },
+  ];
+
   const permissions = [
     [t("Envoyer une candidature", "إرسال ترشح"), "✓", "✓", "✓", "✓"],
     [t("Demander certificat / congé", "طلب شهادة / عطلة"), "—", t("si validé", "إذا قُبل"), "✓", "✓"],
@@ -54,17 +62,39 @@ function SuperAdminPage() {
         {isLoading ? <p className="text-center text-muted-foreground">{t("Chargement…", "جارٍ التحميل…")}</p> : error || !data ? (
           <div role="alert" className="rounded-xl border border-destructive/30 bg-destructive/10 p-6 text-center"><h2 className="font-display text-xl font-bold text-destructive">{t("Accès réservé au super administrateur", "وصول خاص بالمدير العام")}</h2></div>
         ) : (
-          <div className="space-y-10">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)]">
+            <aside className="lg:sticky lg:top-24 lg:self-start">
+              <nav aria-label={t("Menu super administration", "قائمة الإدارة العليا")} className="rounded-xl border border-border bg-card p-3">
+                <p className="px-3 pb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("Tableau de bord", "لوحة التحكم")}</p>
+                <ul className="flex gap-1 overflow-x-auto lg:flex-col">
+                  {nav.map((n) => (
+                    <li key={n.id} className="shrink-0">
+                      <button type="button" aria-current={section === n.id ? "page" : undefined} onClick={() => setSection(n.id)} className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${section === n.id ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-surface"}`}>
+                        <n.icon className="h-4 w-4 shrink-0" /><span className="whitespace-nowrap">{n.label}</span>
+                        {n.count !== undefined && n.count > 0 && <span className={`ms-auto rounded-full px-2 text-xs ${section === n.id ? "bg-primary-foreground/20" : "bg-surface"}`}>{n.count}</span>}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 border-t border-border px-3 pb-2 pt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("Raccourcis", "اختصارات")}</p>
+                <ul className="flex gap-1 overflow-x-auto lg:flex-col">
+                  <li className="shrink-0"><Link to="/administration-rh" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium hover:bg-surface"><UserCog className="h-4 w-4" /><span className="whitespace-nowrap">{t("Administration RH", "إدارة الموارد البشرية")}</span></Link></li>
+                  <li className="shrink-0"><Link to="/espace-employe" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium hover:bg-surface"><Users className="h-4 w-4" /><span className="whitespace-nowrap">{t("Espace membre", "فضاء الأعضاء")}</span></Link></li>
+                </ul>
+              </nav>
+            </aside>
+            <div className="min-w-0 space-y-10">
+            {section === "overview" && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {stats.map((s) => <div key={s.label} className="rounded-xl border border-border bg-card p-5"><s.icon className="h-5 w-5 text-azure" /><p className="mt-3 font-display text-3xl font-bold text-primary">{s.value}</p><p className="text-sm text-muted-foreground">{s.label}</p></div>)}
-            </div>
+            </div>}
 
-            <div>
+            {(section === "users" || section === "pending") && <div>
               <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:justify-between">
-                <h2 className="font-display text-2xl font-bold text-primary">{t("Utilisateurs et rôles", "المستخدمون والأدوار")}</h2>
+                <h2 className="font-display text-2xl font-bold text-primary">{section === "pending" ? t("Comptes en attente", "حسابات قيد الانتظار") : t("Utilisateurs et rôles", "المستخدمون والأدوار")}</h2>
                 <label className="relative"><Search className="pointer-events-none absolute start-3 top-2.5 h-4 w-4 text-muted-foreground" /><input aria-label={t("Rechercher un email", "البحث عن بريد")} value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("Rechercher…", "بحث…")} className="w-44 rounded-lg border border-input bg-background py-2 ps-9 pe-3 text-sm sm:w-64" /></label>
               </div>
               <div className="space-y-3">
+                {users.length === 0 && <p className="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">{t("Aucun compte à afficher.", "لا توجد حسابات للعرض.")}</p>}
                 {users.map((u) => (
                   <article key={u.id} className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5 lg:flex-row lg:items-center lg:justify-between">
                     <div className="min-w-0">
@@ -86,9 +116,9 @@ function SuperAdminPage() {
                   </article>
                 ))}
               </div>
-            </div>
+            </div>}
 
-            <div>
+            {section === "permissions" && <div>
               <h2 className="mb-4 font-display text-2xl font-bold text-primary">{t("Permissions par rôle", "الصلاحيات حسب الدور")}</h2>
               <div className="overflow-x-auto rounded-xl border border-border bg-card">
                 <table className="w-full text-sm">
@@ -96,6 +126,7 @@ function SuperAdminPage() {
                   <tbody>{permissions.map((row) => <tr key={row[0]} className="border-t border-border">{row.map((c, i) => <td key={i} className="px-4 py-3">{c}</td>)}</tr>)}</tbody>
                 </table>
               </div>
+            </div>}
             </div>
           </div>
         )}
