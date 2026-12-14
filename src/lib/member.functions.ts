@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { confirmEmailOnApproval } from "@/lib/account-approval";
 import {
   APPLICATION_STATUSES,
   REQUEST_STATUSES,
@@ -185,6 +186,8 @@ export const reviewMemberAccount = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { data: isHr } = await context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: "accounts.review" });
     if (!isHr) throw new Error("Vous n’avez pas la permission pour cette action.");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await confirmEmailOnApproval(supabaseAdmin, data.userId, data.status);
     const { error } = await context.supabase
       .from("member_accounts")
       .update({ status: data.status, reviewed_by: context.userId, reviewed_at: new Date().toISOString() })
