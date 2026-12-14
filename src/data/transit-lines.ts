@@ -27,7 +27,7 @@ type LineInput = {
   firstBus: string;
   lastBus: string;
   correspondenceFr: "Essalam" | "Gare ferroviaire";
-  correspondenceAr: "السلام" | "Railway station";
+  correspondenceAr: "السلام" | "محطة القطار";
 };
 
 function line(index: number, input: LineInput): TransitLine {

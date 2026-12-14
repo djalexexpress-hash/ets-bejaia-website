@@ -1,7 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 import { NETWORK, TRANSIT_LINES } from "@/data/transit-lines";
 
 describe("Réseau ETUC fourni par l’utilisateur", () => {
+  it("accepte les deux correspondances arabes dans les données d’entrée", () => {
+    expectTypeOf<typeof import("@/data/transit-lines")>().toMatchTypeOf<{
+      TRANSIT_LINES: { correspondenceAr: string }[];
+    }>();
+    const railwayLines = TRANSIT_LINES.filter((item) => item.correspondenceFr === "Gare ferroviaire");
+    expect(railwayLines).toHaveLength(8);
+    expect(railwayLines.map((item) => item.correspondenceAr)).toEqual(Array(8).fill("محطة القطار"));
+    const essalamLines = TRANSIT_LINES.filter((item) => item.correspondenceFr === "Essalam");
+    expect(essalamLines).toHaveLength(4);
+    expect(essalamLines.map((item) => item.correspondenceAr)).toEqual(Array(4).fill("السلام"));
+  });
+
   it("utilise les 48 bus et 12 lignes fournis", () => {
     expect(NETWORK.buses).toBe(48);
     expect(NETWORK.lines).toBe(12);
