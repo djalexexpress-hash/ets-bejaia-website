@@ -95,8 +95,17 @@ function AuthPage() {
         if (signInError) throw signInError;
         await navigate({ to: destination });
       }
-    } catch {
-      setError(t("L’opération a échoué. Vérifiez vos informations ou réessayez.", "فشلت العملية. تحقق من معلوماتك أو حاول مجدداً."));
+    } catch (err) {
+      const code = (err as { code?: string } | null)?.code;
+      if (code === "weak_password") {
+        setError(t("Ce mot de passe est trop courant et facile à deviner. Choisissez-en un plus original (mélangez lettres, chiffres et symboles).", "كلمة المرور هذه شائعة جداً وسهلة التخمين. اختر كلمة مرور أقوى (امزج الحروف والأرقام والرموز)."));
+      } else if (code === "user_already_exists" || code === "email_exists") {
+        setError(t("Un compte existe déjà avec cette adresse. Connectez-vous.", "يوجد حساب بهذا البريد. سجّل الدخول."));
+      } else if (code === "invalid_credentials") {
+        setError(t("E-mail ou mot de passe incorrect.", "البريد أو كلمة المرور غير صحيحة."));
+      } else if (code === "email_not_confirmed") {
+        setError(t("Confirmez d’abord votre adresse e-mail via le lien reçu.", "أكّد بريدك الإلكتروني أولاً عبر الرابط المرسل."));
+      } else setError(t("L’opération a échoué. Vérifiez vos informations ou réessayez.", "فشلت العملية. تحقق من معلوماتك أو حاول مجدداً."));
     } finally {
       setLoading(false);
     }
