@@ -11,5 +11,5 @@
 - [x] Ajouter la gestion RH des candidatures, comptes et demandes
 - [x] Examiner et intégrer les fichiers `transit-lines.ts` et `route-index.tsx` fournis par l'utilisateur
 - [x] Vérifier les parcours public, employé et RH puis enregistrer les changements
-- [ ] Attribuer le rôle RH au premier compte réel — en attente de sa création et de son adresse e-mail
+- [x] Attribuer le rôle RH au compte réel désigné par l’utilisateur
 - [ ] Demander les prochaines photos à l'utilisateur (plan du réseau, photos pour services/galerie/actualités)
