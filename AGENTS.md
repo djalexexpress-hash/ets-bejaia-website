@@ -33,3 +33,4 @@ use the editor.
 - Keep member and HR data behind authenticated server functions; route guards are only navigation aids and never replace server-side role and account-approval checks.
 - Use the single `src/data/transit-lines.ts` network dataset on every public page so line counts, timetables, and routes stay consistent.
 - Bus stop positions and line paths for the network map live in `src/data/network-map.json`, converted from the company's Google My Maps; regenerate from it rather than editing by hand.
+- Super admin actions (role and account-status changes) live in `src/lib/super-admin.functions.ts`, verify the `super_admin` role server-side before using the admin client, and refuse removing one's own super_admin role so the app never loses its last controller.

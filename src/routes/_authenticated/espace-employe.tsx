@@ -70,6 +70,7 @@ function EmployeeWorkspacePage() {
             <div className="mb-8 flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface p-5 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3"><ShieldCheck className="h-7 w-7 text-azure" /><div><p className="font-semibold text-primary">{t("État du compte", "حالة الحساب")}</p><RequestStatusBadge status={data.accountStatus} /></div></div>
               {data.isHr && <Link to="/administration-rh" className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">{t("Ouvrir l’espace RH", "فتح فضاء الموارد البشرية")}</Link>}
+              {data.isSuperAdmin && <Link to="/super-admin" className="inline-flex items-center justify-center rounded-lg bg-azure px-4 py-2 text-sm font-semibold text-white">{t("Super administration", "الإدارة العليا")}</Link>}
             </div>
             {data.accountStatus !== "approved" ? (
               <div className="rounded-xl border border-border bg-card p-8 text-center">

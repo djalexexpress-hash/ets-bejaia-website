@@ -26,6 +26,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TarifsActivitesAnnexesRouteImport } from './routes/tarifs-activites-annexes'
 import { Route as AuthenticatedAdministrationRhRouteImport } from './routes/_authenticated/administration-rh'
 import { Route as AuthenticatedEspaceEmployeRouteImport } from './routes/_authenticated/espace-employe'
+import { Route as AuthenticatedSuperAdminRouteImport } from './routes/_authenticated/super-admin'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -113,6 +114,11 @@ const AuthenticatedEspaceEmployeRoute =
     path: '/espace-employe',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedSuperAdminRoute = AuthenticatedSuperAdminRouteImport.update({
+  id: '/super-admin',
+  path: '/super-admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
   '/administration-rh': typeof AuthenticatedAdministrationRhRoute
   '/espace-employe': typeof AuthenticatedEspaceEmployeRoute
+  '/super-admin': typeof AuthenticatedSuperAdminRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -149,6 +156,7 @@ export interface FileRoutesByTo {
   '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
   '/administration-rh': typeof AuthenticatedAdministrationRhRoute
   '/espace-employe': typeof AuthenticatedEspaceEmployeRoute
+  '/super-admin': typeof AuthenticatedSuperAdminRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -169,6 +177,7 @@ export interface FileRoutesById {
   '/tarifs-activites-annexes': typeof TarifsActivitesAnnexesRoute
   '/_authenticated/administration-rh': typeof AuthenticatedAdministrationRhRoute
   '/_authenticated/espace-employe': typeof AuthenticatedEspaceEmployeRoute
+  '/_authenticated/super-admin': typeof AuthenticatedSuperAdminRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/tarifs-activites-annexes'
     | '/administration-rh'
     | '/espace-employe'
+    | '/super-admin'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -207,6 +217,7 @@ export interface FileRouteTypes {
     | '/tarifs-activites-annexes'
     | '/administration-rh'
     | '/espace-employe'
+    | '/super-admin'
   id:
     | '__root__'
     | '/'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/tarifs-activites-annexes'
     | '/_authenticated/administration-rh'
     | '/_authenticated/espace-employe'
+    | '/_authenticated/super-admin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -367,17 +379,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedEspaceEmployeRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/super-admin': {
+      id: '/_authenticated/super-admin'
+      path: '/super-admin'
+      fullPath: '/super-admin'
+      preLoaderRoute: typeof AuthenticatedSuperAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdministrationRhRoute: typeof AuthenticatedAdministrationRhRoute
   AuthenticatedEspaceEmployeRoute: typeof AuthenticatedEspaceEmployeRoute
+  AuthenticatedSuperAdminRoute: typeof AuthenticatedSuperAdminRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdministrationRhRoute: AuthenticatedAdministrationRhRoute,
   AuthenticatedEspaceEmployeRoute: AuthenticatedEspaceEmployeRoute,
+  AuthenticatedSuperAdminRoute: AuthenticatedSuperAdminRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

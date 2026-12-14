@@ -76,7 +76,7 @@ export const submitJobApplication = createServerFn({ method: "POST" })
 export const getMemberWorkspace = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const [accountResult, requestsResult, hrResult] = await Promise.all([
+    const [accountResult, requestsResult, hrResult, superResult] = await Promise.all([
       context.supabase
         .from("member_accounts")
         .select("status")
@@ -88,6 +88,7 @@ export const getMemberWorkspace = createServerFn({ method: "GET" })
         .eq("user_id", context.userId)
         .order("created_at", { ascending: false }),
       context.supabase.rpc("has_role", { _user_id: context.userId, _role: "hr" }),
+      context.supabase.rpc("has_role", { _user_id: context.userId, _role: "super_admin" }),
     ]);
 
     if (accountResult.error || requestsResult.error || hrResult.error) {
@@ -97,6 +98,7 @@ export const getMemberWorkspace = createServerFn({ method: "GET" })
     return {
       accountStatus: accountResult.data?.status ?? "pending",
       isHr: Boolean(hrResult.data),
+      isSuperAdmin: Boolean(superResult.data),
       requests: requestsResult.data ?? [],
     };
   });
