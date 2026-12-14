@@ -87,7 +87,7 @@ export const getMemberWorkspace = createServerFn({ method: "GET" })
         .select("id, request_type, details, start_date, end_date, status, admin_note, created_at")
         .eq("user_id", context.userId)
         .order("created_at", { ascending: false }),
-      context.supabase.rpc("has_role", { _user_id: context.userId, _role: "hr" }),
+      context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: "hr.workspace" }),
       context.supabase.rpc("has_role", { _user_id: context.userId, _role: "super_admin" }),
     ]);
 
@@ -134,11 +134,8 @@ export const createEmployeeRequest = createServerFn({ method: "POST" })
 export const getHrWorkspace = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const { data: isHr } = await context.supabase.rpc("has_role", {
-      _user_id: context.userId,
-      _role: "hr",
-    });
-    if (!isHr) throw new Error("Accès réservé aux ressources humaines.");
+    const { data: isHr } = await context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: "hr.workspace" });
+    if (!isHr) throw new Error("Vous n’avez pas la permission pour cette action.");
 
     const [accountsResult, applicationsResult, requestsResult] = await Promise.all([
       context.supabase
@@ -186,8 +183,8 @@ export const reviewMemberAccount = createServerFn({ method: "POST" })
     status: z.enum(["approved", "rejected"]),
   }).parse(data))
   .handler(async ({ data, context }) => {
-    const { data: isHr } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "hr" });
-    if (!isHr) throw new Error("Accès réservé aux ressources humaines.");
+    const { data: isHr } = await context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: "accounts.review" });
+    if (!isHr) throw new Error("Vous n’avez pas la permission pour cette action.");
     const { error } = await context.supabase
       .from("member_accounts")
       .update({ status: data.status, reviewed_by: context.userId, reviewed_at: new Date().toISOString() })
@@ -204,8 +201,8 @@ export const reviewEmployeeRequest = createServerFn({ method: "POST" })
     adminNote: z.string().trim().max(2000).default(""),
   }).parse(data))
   .handler(async ({ data, context }) => {
-    const { data: isHr } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "hr" });
-    if (!isHr) throw new Error("Accès réservé aux ressources humaines.");
+    const { data: isHr } = await context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: "requests.review" });
+    if (!isHr) throw new Error("Vous n’avez pas la permission pour cette action.");
     const { error } = await context.supabase
       .from("employee_requests")
       .update({ status: data.status, admin_note: data.adminNote, reviewed_by: context.userId })
@@ -221,8 +218,8 @@ export const reviewJobApplication = createServerFn({ method: "POST" })
     status: z.enum(APPLICATION_STATUSES),
   }).parse(data))
   .handler(async ({ data, context }) => {
-    const { data: isHr } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "hr" });
-    if (!isHr) throw new Error("Accès réservé aux ressources humaines.");
+    const { data: isHr } = await context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: "applications.review" });
+    if (!isHr) throw new Error("Vous n’avez pas la permission pour cette action.");
     const { error } = await context.supabase
       .from("job_applications")
       .update({ status: data.status, reviewed_by: context.userId })
@@ -235,8 +232,8 @@ export const getApplicationCvUrl = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => z.object({ id: z.string().uuid() }).parse(data))
   .handler(async ({ data, context }) => {
-    const { data: isHr } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "hr" });
-    if (!isHr) throw new Error("Accès réservé aux ressources humaines.");
+    const { data: isHr } = await context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: "applications.review" });
+    if (!isHr) throw new Error("Vous n’avez pas la permission pour cette action.");
     const { data: application, error } = await context.supabase
       .from("job_applications")
       .select("cv_path")

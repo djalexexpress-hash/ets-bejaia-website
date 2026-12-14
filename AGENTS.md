@@ -34,3 +34,4 @@ use the editor.
 - Use the single `src/data/transit-lines.ts` network dataset on every public page so line counts, timetables, and routes stay consistent.
 - Bus stop positions and line paths for the network map live in `src/data/network-map.json`, converted from the company's Google My Maps; regenerate from it rather than editing by hand.
 - Super admin actions (role and account-status changes) live in `src/lib/super-admin.functions.ts`, verify the `super_admin` role server-side before using the admin client, and refuse removing one's own super_admin role so the app never loses its last controller.
+- Access to HR data and actions is checked with `public.has_permission(user, key)` (RLS and server functions); permissions are granted to roles in `role_permissions`, built-in roles map to `app_role` by key, custom roles are assigned in `user_custom_roles`, and `super_admin` always passes — so super admins can change who does what without code changes.

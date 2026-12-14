@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { PageBanner } from "@/components/PageBanner";
 import { RequestStatusBadge } from "@/components/RequestStatusBadge";
 import { useLanguage } from "@/components/LanguageContext";
-import { MANAGED_ROLES, getSuperAdminDashboard, setAccountStatus, setUserRole } from "@/lib/super-admin.functions";
+import { MANAGED_ROLES, createRole, deleteRole, getSuperAdminDashboard, setAccountStatus, setRolePermission, setUserCustomRole, setUserRole, updateRole } from "@/lib/super-admin.functions";
 
 export const Route = createFileRoute("/_authenticated/super-admin")({
   head: () => ({ meta: [{ title: "Super administration – E.T.U.C CHLEF" }, { name: "robots", content: "noindex" }] }),
@@ -19,10 +19,17 @@ function SuperAdminPage() {
   const load = useServerFn(getSuperAdminDashboard);
   const changeRole = useServerFn(setUserRole);
   const changeStatus = useServerFn(setAccountStatus);
+  const addRole = useServerFn(createRole);
+  const editRole = useServerFn(updateRole);
+  const removeRole = useServerFn(deleteRole);
+  const togglePerm = useServerFn(setRolePermission);
+  const toggleCustom = useServerFn(setUserCustomRole);
+  const [newRole, setNewRole] = useState({ name: "", description: "" });
+  const [editing, setEditing] = useState<{ id: string; name: string; description: string } | null>(null);
   const { data, isLoading, error, refetch } = useQuery({ queryKey: ["super-admin"], queryFn: () => load() });
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState("");
-  const [section, setSection] = useState<"overview" | "users" | "pending" | "permissions">("overview");
+  const [section, setSection] = useState<"overview" | "users" | "pending" | "roles" | "permissions">("overview");
 
   const roleLabel = (r: string) => r === "employee" ? t("Employé", "موظف") : r === "hr" ? t("RH", "الموارد البشرية") : t("Super admin", "مدير عام");
   const users = useMemo(() => (data?.users ?? []).filter((u) => u.email.toLowerCase().includes(query.toLowerCase()) && (section !== "pending" || u.status === "pending")), [data, query, section]);
@@ -45,15 +52,10 @@ function SuperAdminPage() {
     { id: "overview" as const, label: t("Vue d’ensemble", "نظرة عامة"), icon: LayoutDashboard, count: undefined },
     { id: "users" as const, label: t("Utilisateurs et rôles", "المستخدمون والأدوار"), icon: Users, count: data?.stats.users },
     { id: "pending" as const, label: t("Comptes en attente", "حسابات قيد الانتظار"), icon: Clock, count: data?.stats.pending },
-    { id: "permissions" as const, label: t("Permissions", "الصلاحيات"), icon: KeyRound, count: undefined },
+    { id: "roles" as const, label: t("Rôles et permissions", "الأدوار والصلاحيات"), icon: ShieldCheck, count: data?.roleDefs.length },
+    { id: "permissions" as const, label: t("Résumé des accès", "ملخص الصلاحيات"), icon: KeyRound, count: undefined },
   ];
 
-  const permissions = [
-    [t("Envoyer une candidature", "إرسال ترشح"), "✓", "✓", "✓", "✓"],
-    [t("Demander certificat / congé", "طلب شهادة / عطلة"), "—", t("si validé", "إذا قُبل"), "✓", "✓"],
-    [t("Valider comptes, candidatures, demandes", "قبول الحسابات والترشحات والطلبات"), "—", "—", "✓", "✓"],
-    [t("Gérer rôles et statuts de tous", "إدارة الأدوار والحالات"), "—", "—", "—", "✓"],
-  ];
 
   return (
     <div>
@@ -107,6 +109,10 @@ function SuperAdminPage() {
                         const on = u.roles.includes(r);
                         return <button key={r} type="button" aria-pressed={on} disabled={busy === u.id} onClick={() => void run(u.id, () => changeRole({ data: { userId: u.id, role: r, enabled: !on } }))} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-50 ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:bg-surface"}`}>{on && <ShieldCheck className="me-1 inline h-3.5 w-3.5" />}{roleLabel(r)}</button>;
                       })}
+                      {data.roleDefs.filter((r) => !r.is_system).map((r) => {
+                        const on = u.customRoles.includes(r.id);
+                        return <button key={r.id} type="button" aria-pressed={on} disabled={busy === u.id} onClick={() => void run(u.id, () => toggleCustom({ data: { userId: u.id, roleId: r.id, enabled: !on } }))} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-50 ${on ? "border-azure bg-azure text-white" : "border-dashed border-border text-muted-foreground hover:bg-surface"}`}>{on && <ShieldCheck className="me-1 inline h-3.5 w-3.5" />}{r.name}</button>;
+                      })}
                       <select aria-label={t("Statut du compte", "حالة الحساب")} value={u.status} disabled={busy === u.id} onChange={(e) => void run(u.id, () => changeStatus({ data: { userId: u.id, status: e.target.value as "pending" | "approved" | "rejected" } }))} className="rounded-lg border border-input bg-background px-3 py-1.5 text-sm">
                         <option value="pending">{t("En attente", "قيد الانتظار")}</option>
                         <option value="approved">{t("Validé", "مقبول")}</option>
@@ -118,12 +124,51 @@ function SuperAdminPage() {
               </div>
             </div>}
 
+            {section === "roles" && <div className="space-y-6">
+              <h2 className="font-display text-2xl font-bold text-primary">{t("Rôles et permissions", "الأدوار والصلاحيات")}</h2>
+              <form onSubmit={(e) => { e.preventDefault(); void run("new-role", async () => { await addRole({ data: newRole }); setNewRole({ name: "", description: "" }); }); }} className="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-[1fr_2fr_auto]">
+                <input required minLength={2} maxLength={60} aria-label={t("Nom du nouveau rôle", "اسم الدور الجديد")} placeholder={t("Nom du rôle", "اسم الدور")} value={newRole.name} onChange={(e) => setNewRole({ ...newRole, name: e.target.value })} className="rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                <input maxLength={200} aria-label={t("Description du rôle", "وصف الدور")} placeholder={t("Description (facultatif)", "الوصف (اختياري)")} value={newRole.description} onChange={(e) => setNewRole({ ...newRole, description: e.target.value })} className="rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                <button type="submit" disabled={busy === "new-role"} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground disabled:opacity-50">{t("Créer le rôle", "إنشاء الدور")}</button>
+              </form>
+              <div className="rounded-xl border border-azure/30 bg-azure/5 p-4 text-sm text-muted-foreground">{t("Le super admin a toujours toutes les permissions. Les rôles intégrés (Employé, RH) ne peuvent pas être supprimés, mais leurs permissions sont modifiables.", "المدير العام يملك دائماً كل الصلاحيات. لا يمكن حذف الأدوار المدمجة (موظف، الموارد البشرية) لكن يمكن تعديل صلاحياتها.")}</div>
+              {data.roleDefs.map((r) => (
+                <article key={r.id} className="rounded-xl border border-border bg-card p-5">
+                  {editing?.id === r.id ? (
+                    <form onSubmit={(e) => { e.preventDefault(); void run(r.id, async () => { await editRole({ data: editing }); setEditing(null); }); }} className="grid gap-3 sm:grid-cols-[1fr_2fr_auto_auto]">
+                      <input required minLength={2} maxLength={60} aria-label={t("Nom du rôle", "اسم الدور")} value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} className="rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                      <input maxLength={200} aria-label={t("Description du rôle", "وصف الدور")} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} className="rounded-lg border border-input bg-background px-3 py-2 text-sm" />
+                      <button type="submit" className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground">{t("Enregistrer", "حفظ")}</button>
+                      <button type="button" onClick={() => setEditing(null)} className="rounded-lg border border-border px-3 py-2 text-sm">{t("Annuler", "إلغاء")}</button>
+                    </form>
+                  ) : (
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                      <div className="min-w-0">
+                        <h3 className="truncate font-display text-lg font-bold text-primary">{r.name} {r.is_system && <span className="ms-2 rounded-full bg-surface px-2 py-0.5 text-xs font-medium text-muted-foreground">{t("intégré", "مدمج")}</span>}</h3>
+                        <p className="text-sm text-muted-foreground">{r.description || "—"} · {r.members} {t("membre(s)", "عضو")}</p>
+                      </div>
+                      <div className="flex shrink-0 gap-2">
+                        <button type="button" onClick={() => setEditing({ id: r.id, name: r.name, description: r.description })} className="rounded-lg border border-border px-3 py-1.5 text-xs font-semibold hover:bg-surface">{t("Modifier", "تعديل")}</button>
+                        {!r.is_system && <button type="button" disabled={busy === r.id} onClick={() => { if (confirm(t("Supprimer ce rôle ?", "حذف هذا الدور؟"))) void run(r.id, () => removeRole({ data: { id: r.id } })); }} className="rounded-lg border border-destructive/40 px-3 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive/10">{t("Supprimer", "حذف")}</button>}
+                      </div>
+                    </div>
+                  )}
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {data.permissions.map((p) => {
+                      const on = r.permissions.includes(p.key);
+                      return <button key={p.key} type="button" aria-pressed={on} disabled={busy === r.id} onClick={() => void run(r.id, () => togglePerm({ data: { roleId: r.id, permission: p.key, enabled: !on } }))} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-50 ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:bg-surface"}`}>{on ? "✓ " : "+ "}{t(p.label_fr, p.label_ar)}</button>;
+                    })}
+                  </div>
+                </article>
+              ))}
+            </div>}
+
             {section === "permissions" && <div>
               <h2 className="mb-4 font-display text-2xl font-bold text-primary">{t("Permissions par rôle", "الصلاحيات حسب الدور")}</h2>
               <div className="overflow-x-auto rounded-xl border border-border bg-card">
                 <table className="w-full text-sm">
-                  <thead className="bg-surface text-primary"><tr>{[t("Action", "العملية"), t("Visiteur", "زائر"), roleLabel("employee"), roleLabel("hr"), roleLabel("super_admin")].map((h) => <th key={h} className="px-4 py-3 text-start font-semibold">{h}</th>)}</tr></thead>
-                  <tbody>{permissions.map((row) => <tr key={row[0]} className="border-t border-border">{row.map((c, i) => <td key={i} className="px-4 py-3">{c}</td>)}</tr>)}</tbody>
+                  <thead className="bg-surface text-primary"><tr><th className="px-4 py-3 text-start font-semibold">{t("Permission", "الصلاحية")}</th>{data.roleDefs.map((r) => <th key={r.id} className="px-4 py-3 text-start font-semibold">{r.name}</th>)}<th className="px-4 py-3 text-start font-semibold">{roleLabel("super_admin")}</th></tr></thead>
+                  <tbody>{data.permissions.map((p) => <tr key={p.key} className="border-t border-border"><td className="px-4 py-3">{t(p.label_fr, p.label_ar)}</td>{data.roleDefs.map((r) => <td key={r.id} className="px-4 py-3">{r.permissions.includes(p.key) ? "✓" : "—"}</td>)}<td className="px-4 py-3">✓</td></tr>)}</tbody>
                 </table>
               </div>
             </div>}
