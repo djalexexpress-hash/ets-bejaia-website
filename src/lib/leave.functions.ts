@@ -17,7 +17,7 @@ export const getApprovedLeaveDocument = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { data: request, error } = await context.supabase
       .from("employee_requests")
-      .select("id, user_id, request_type, status, start_date, end_date, updated_at")
+      .select("id, user_id, request_type, status, start_date, end_date, updated_at, admin_note, leave_document_number, leave_employee_name, leave_employee_number, leave_job_title, leave_department, leave_type, leave_return_date, leave_approved_at")
       .eq("id", data.id)
       .eq("user_id", context.userId)
       .maybeSingle();

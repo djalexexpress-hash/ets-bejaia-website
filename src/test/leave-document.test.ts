@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canDownloadLeaveDocument, createLeaveDocument, leaveDurationDays } from "@/lib/leave-document";
+import { canDownloadLeaveDocument, leaveDurationDays } from "@/lib/leave-document";
 
 const userId = "7f0b69d4-2e50-4f0f-9590-c1581af0a1ae";
 const approvedLeave = { user_id: userId, request_type: "leave", status: "approved" };
