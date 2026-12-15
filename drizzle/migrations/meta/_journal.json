@@ -43,6 +43,20 @@
       "when": 1797335626266,
       "tag": "0005_prevent_self_reviews",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797342437010,
+      "tag": "0006_add_leave_certificate_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797342561081,
+      "tag": "0007_add_work_certificate_details",
+      "breakpoints": true
     }
   ]
 }

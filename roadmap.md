@@ -12,4 +12,5 @@
 - [x] Examiner et intégrer les fichiers `transit-lines.ts` et `route-index.tsx` fournis par l'utilisateur
 - [x] Vérifier les parcours public, employé et RH puis enregistrer les changements
 - [x] Attribuer le rôle RH au compte réel désigné par l’utilisateur
+- [ ] Intégrer les attestations officielles de congé et de travail : modèles vierges RH et PDF préremplis après acceptation
 - [ ] Demander les prochaines photos à l'utilisateur (plan du réseau, photos pour services/galerie/actualités)

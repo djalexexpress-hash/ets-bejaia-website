@@ -21,12 +21,31 @@ export type Database = {
           details: string
           end_date: string | null
           id: string
+          leave_approved_at: string | null
+          leave_department: string | null
+          leave_document_number: string | null
+          leave_employee_name: string | null
+          leave_employee_number: string | null
+          leave_job_title: string | null
+          leave_return_date: string | null
+          leave_type: string | null
           request_type: string
           reviewed_by: string | null
           start_date: string | null
           status: string
           updated_at: string
           user_id: string
+          work_approved_at: string | null
+          work_birth_date: string | null
+          work_birth_place: string | null
+          work_document_number: string | null
+          work_employee_name_ar: string | null
+          work_employee_name_fr: string | null
+          work_hire_date: string | null
+          work_job_title_ar: string | null
+          work_job_title_fr: string | null
+          work_reason: string | null
+          work_social_security_number: string | null
         }
         ComputedFields: never
         Insert: {
@@ -35,12 +54,31 @@ export type Database = {
           details?: string
           end_date?: string | null
           id?: string
+          leave_approved_at?: string | null
+          leave_department?: string | null
+          leave_document_number?: string | null
+          leave_employee_name?: string | null
+          leave_employee_number?: string | null
+          leave_job_title?: string | null
+          leave_return_date?: string | null
+          leave_type?: string | null
           request_type: string
           reviewed_by?: string | null
           start_date?: string | null
           status?: string
           updated_at?: string
           user_id: string
+          work_approved_at?: string | null
+          work_birth_date?: string | null
+          work_birth_place?: string | null
+          work_document_number?: string | null
+          work_employee_name_ar?: string | null
+          work_employee_name_fr?: string | null
+          work_hire_date?: string | null
+          work_job_title_ar?: string | null
+          work_job_title_fr?: string | null
+          work_reason?: string | null
+          work_social_security_number?: string | null
         }
         Update: {
           admin_note?: string
@@ -48,12 +86,31 @@ export type Database = {
           details?: string
           end_date?: string | null
           id?: string
+          leave_approved_at?: string | null
+          leave_department?: string | null
+          leave_document_number?: string | null
+          leave_employee_name?: string | null
+          leave_employee_number?: string | null
+          leave_job_title?: string | null
+          leave_return_date?: string | null
+          leave_type?: string | null
           request_type?: string
           reviewed_by?: string | null
           start_date?: string | null
           status?: string
           updated_at?: string
           user_id?: string
+          work_approved_at?: string | null
+          work_birth_date?: string | null
+          work_birth_place?: string | null
+          work_document_number?: string | null
+          work_employee_name_ar?: string | null
+          work_employee_name_fr?: string | null
+          work_hire_date?: string | null
+          work_job_title_ar?: string | null
+          work_job_title_fr?: string | null
+          work_reason?: string | null
+          work_social_security_number?: string | null
         }
         Relationships: []
       }
