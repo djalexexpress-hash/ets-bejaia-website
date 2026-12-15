@@ -36,6 +36,13 @@
       "when": 1797278909208,
       "tag": "0004_restrict_roles_read",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797335626266,
+      "tag": "0005_prevent_self_reviews",
+      "breakpoints": true
     }
   ]
 }
