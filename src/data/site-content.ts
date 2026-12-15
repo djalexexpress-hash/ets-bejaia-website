@@ -13,7 +13,7 @@ export const SITE_BRAND = {
   yutongBusUrl: etucYutongBusAsset.url,
   fleetPhotoUrl: etucFleetLineupAsset.url,
   ministryUrl: "https://mt.gov.dz/",
-  facebookUrl: "https://www.facebook.com/",
+  facebookUrl: "https://www.facebook.com/profile.php?id=100037756756840",
   twitterUrl: "https://twitter.com/",
   youtubeUrl: "https://www.youtube.com/",
   phone: "+213 (0) 27 XX XX XX",
