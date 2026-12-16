@@ -17,7 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/LanguageContext";
 import {
-  getApplicationCvUrl,
+  getApplicationCvDocument,
   getHrWorkspace,
   reviewEmployeeRequest,
   reviewJobApplication,
@@ -60,7 +60,7 @@ function HrWorkspacePage() {
   const reviewAccount = useServerFn(reviewMemberAccount);
   const reviewApplication = useServerFn(reviewJobApplication);
   const reviewRequest = useServerFn(reviewEmployeeRequest);
-  const getCvUrl = useServerFn(getApplicationCvUrl);
+  const getCvDocument = useServerFn(getApplicationCvDocument);
   const { data, isLoading, error, refetch } = useQuery({ queryKey: ["hr-workspace"], queryFn: () => getWorkspace() });
   const [tab, setTab] = useState<Tab>("accounts");
   const [busyId, setBusyId] = useState("");
@@ -81,11 +81,23 @@ function HrWorkspacePage() {
   }
 
   async function openCv(id: string) {
+    const popup = window.open("", "_blank");
+    if (!popup) {
+      toast.error(t("Autorisez les fenêtres pop-up pour ouvrir le CV.", "اسمح بالنوافذ المنبثقة لفتح السيرة الذاتية."));
+      return;
+    }
+    popup.opener = null;
     setBusyId(id);
     try {
-      const { url } = await getCvUrl({ data: { id } });
-      window.open(url, "_blank", "noopener,noreferrer");
+      const documentFile = await getCvDocument({ data: { id } });
+      const binary = window.atob(documentFile.contentBase64);
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      popup.location.href = url;
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch {
+      popup.close();
       toast.error(t("Le CV n’a pas pu être ouvert.", "تعذّر فتح السيرة الذاتية."));
     } finally {
       setBusyId("");

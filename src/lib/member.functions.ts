@@ -18,6 +18,14 @@ function requiredFormString(formData: FormData, key: string): string {
   return typeof value === "string" ? value : "";
 }
 
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = "";
+  for (let offset = 0; offset < bytes.length; offset += 8192) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 8192));
+  }
+  return btoa(binary);
+}
+
 export const submitJobApplication = createServerFn({ method: "POST" })
   .inputValidator((data) => {
     if (!(data instanceof FormData)) throw new Error("Formulaire invalide.");
@@ -286,7 +294,7 @@ export const reviewJobApplication = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-export const getApplicationCvUrl = createServerFn({ method: "POST" })
+export const getApplicationCvDocument = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => z.object({ id: z.string().uuid() }).parse(data))
   .handler(async ({ data, context }) => {
@@ -298,9 +306,13 @@ export const getApplicationCvUrl = createServerFn({ method: "POST" })
       .eq("id", data.id)
       .single();
     if (error) throw new Error("CV introuvable.");
-    const { data: signed, error: signedError } = await context.supabase.storage
+    const { data: file, error: downloadError } = await context.supabase.storage
       .from("job-cvs")
-      .createSignedUrl(application.cv_path, 120);
-    if (signedError) throw new Error("Le CV n’a pas pu être ouvert.");
-    return { url: signed.signedUrl };
+      .download(application.cv_path);
+    if (downloadError) throw new Error("Le CV n’a pas pu être ouvert.");
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    return {
+      fileName: application.cv_path.split("/").pop() ?? "candidature.pdf",
+      contentBase64: bytesToBase64(bytes),
+    };
   });

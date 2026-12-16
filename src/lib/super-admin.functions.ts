@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { confirmEmailOnApproval } from "@/lib/account-approval";
+import { isIndependentReview } from "@/lib/review-rules";
 
 export const MANAGED_ROLES = ["employee", "hr", "super_admin"] as const;
 export type ManagedRole = (typeof MANAGED_ROLES)[number];
@@ -83,7 +84,9 @@ export const setAccountStatus = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ userId: z.string().uuid(), status: z.enum(["pending", "approved", "rejected"]) }).parse(d))
   .handler(async ({ data, context }) => {
     await assertSuperAdmin(context.supabase, context.userId);
-    if (data.userId === context.userId && data.status !== "approved") throw new Error("Vous ne pouvez pas suspendre votre propre compte.");
+    if (!isIndependentReview(context.userId, data.userId)) {
+      throw new Error("Vous ne pouvez pas modifier le statut de votre propre compte.");
+    }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     await confirmEmailOnApproval(supabaseAdmin, data.userId, data.status);
     const { error } = await supabaseAdmin.from("member_accounts").upsert({

@@ -57,6 +57,13 @@
       "when": 1797342561081,
       "tag": "0007_add_work_certificate_details",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797411198042,
+      "tag": "0008_restrict_security_helper_functions_to_caller",
+      "breakpoints": true
     }
   ]
 }
