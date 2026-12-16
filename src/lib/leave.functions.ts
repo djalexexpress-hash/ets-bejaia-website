@@ -19,29 +19,46 @@ export const getApprovedLeaveDocument = createServerFn({ method: "POST" })
       .from("employee_requests")
       .select("id, user_id, request_type, status, start_date, end_date, updated_at, admin_note, leave_document_number, leave_employee_name, leave_employee_number, leave_job_title, leave_department, leave_type, leave_return_date, leave_approved_at")
       .eq("id", data.id)
-      .eq("user_id", context.userId)
       .maybeSingle();
 
-    if (error || !request || !canDownloadLeaveDocument(request, context.userId)) {
-      throw new Error("Ce document est réservé au membre dont le congé a été accepté.");
+    if (error || !request) {
+      throw new Error("Cette attestation de congé est introuvable.");
+    }
+    const isReviewer = request.user_id === context.userId
+      ? false
+      : Boolean((await context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: "requests.review" })).data);
+    if (!canDownloadLeaveDocument(request, context.userId, isReviewer)) {
+      throw new Error("Ce document est réservé au salarié concerné et aux RH autorisés.");
     }
     if (!request.start_date || !request.end_date) {
       throw new Error("La période de congé est incomplète.");
     }
+    if (!request.leave_document_number || !request.leave_employee_name || !request.leave_employee_number || !request.leave_job_title || !request.leave_department || !request.leave_type || !request.leave_return_date) {
+      throw new Error("Les informations de l’attestation de congé sont incomplètes.");
+    }
 
-    const email = typeof context.claims.email === "string" ? context.claims.email : "Adresse e-mail indisponible";
-    const { createLeaveDocument } = await import("@/lib/leave-document");
+    const [{ createLeaveDocument }, { loadOfficialDocumentAssets }] = await Promise.all([
+      import("@/lib/leave-document"),
+      import("@/lib/document-assets.server"),
+    ]);
+    const assets = await loadOfficialDocumentAssets("leave");
     const bytes = await createLeaveDocument({
       id: request.id,
-      userId: request.user_id,
-      email,
+      documentNumber: request.leave_document_number,
+      employeeName: request.leave_employee_name,
+      employeeNumber: request.leave_employee_number,
+      jobTitle: request.leave_job_title,
+      department: request.leave_department,
+      leaveType: request.leave_type as "annual" | "sick" | "exceptional" | "other",
+      returnDate: request.leave_return_date,
       startDate: request.start_date,
       endDate: request.end_date,
-      approvedAt: request.updated_at,
-    });
+      approvedAt: request.leave_approved_at ?? request.updated_at,
+      notes: request.admin_note,
+    }, assets);
 
     return {
-      fileName: `confirmation-conge-${request.start_date}.pdf`,
+      fileName: `attestation-conge-${request.start_date}.pdf`,
       contentBase64: bytesToBase64(bytes),
     };
   });

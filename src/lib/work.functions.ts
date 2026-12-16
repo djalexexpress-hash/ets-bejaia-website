@@ -19,11 +19,16 @@ export const getApprovedWorkDocument = createServerFn({ method: "POST" })
       .from("employee_requests")
       .select("id, user_id, request_type, status, updated_at, work_document_number, work_employee_name_ar, work_employee_name_fr, work_birth_date, work_birth_place, work_hire_date, work_job_title_ar, work_job_title_fr, work_social_security_number, work_reason, work_approved_at")
       .eq("id", data.id)
-      .eq("user_id", context.userId)
       .maybeSingle();
 
-    if (error || !request || !canDownloadWorkDocument(request, context.userId)) {
-      throw new Error("Ce document est réservé au membre dont le certificat de travail a été accepté.");
+    if (error || !request) {
+      throw new Error("Cette attestation de travail est introuvable.");
+    }
+    const isReviewer = request.user_id === context.userId
+      ? false
+      : Boolean((await context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: "requests.review" })).data);
+    if (!canDownloadWorkDocument(request, context.userId, isReviewer)) {
+      throw new Error("Ce document est réservé au salarié concerné et aux RH autorisés.");
     }
     if (!request.work_document_number || !request.work_employee_name_ar || !request.work_employee_name_fr || !request.work_birth_date || !request.work_birth_place || !request.work_hire_date || !request.work_job_title_ar || !request.work_job_title_fr || !request.work_social_security_number || !request.work_reason) {
       throw new Error("Les informations de l’attestation de travail sont incomplètes.");

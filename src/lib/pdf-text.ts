@@ -1,9 +1,6 @@
 import fontkit from "@pdf-lib/fontkit";
 import ArabicReshaper from "arabic-reshaper";
-import bidiFactory from "bidi-js";
 import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
-
-const bidi = bidiFactory();
 
 export interface OfficialDocumentAssets {
   templateBytes: Uint8Array;
@@ -32,8 +29,7 @@ function containsArabic(value: string): boolean {
 
 export function shapeArabicText(value: string): string {
   if (!containsArabic(value)) return value;
-  const reshaped = ArabicReshaper.convertArabic(value);
-  return bidi.getReorderedString(reshaped, bidi.getEmbeddingLevels(reshaped, "rtl"));
+  return ArabicReshaper.convertArabic(value);
 }
 
 export async function openOfficialDocument(assets: OfficialDocumentAssets) {

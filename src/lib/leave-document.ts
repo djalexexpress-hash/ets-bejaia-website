@@ -15,8 +15,8 @@ export interface LeaveDocumentData extends LeaveCertificateInput {
   notes: string;
 }
 
-export function canDownloadLeaveDocument(request: LeaveRequestAccess, userId: string): boolean {
-  return request.user_id === userId && request.request_type === "leave" && request.status === "approved";
+export function canDownloadLeaveDocument(request: LeaveRequestAccess, userId: string, isReviewer = false): boolean {
+  return (request.user_id === userId || isReviewer) && request.request_type === "leave" && request.status === "approved";
 }
 
 export function leaveDurationDays(startDate: string, endDate: string): number {

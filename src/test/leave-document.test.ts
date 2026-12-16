@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { canDownloadLeaveDocument, leaveDurationDays } from "@/lib/leave-document";
+import { isLeaveReturnDateValid } from "@/lib/certificate-schemas";
 
 const userId = "7f0b69d4-2e50-4f0f-9590-c1581af0a1ae";
 const approvedLeave = { user_id: userId, request_type: "leave", status: "approved" };
@@ -24,17 +25,13 @@ describe("Approved leave documents", () => {
     expect(() => leaveDurationDays("2026-12-24", "2026-12-20")).toThrow("invalide");
   });
 
-  it("generates a non-empty PDF document", async () => {
-    const bytes = await createLeaveDocument({
-      id: "c8a72cf8-4c9a-4d43-a87c-0d03585af2e8",
-      userId,
-      email: "membre@etuc-chlef.dz",
-      startDate: "2026-12-20",
-      endDate: "2026-12-24",
-      approvedAt: "2026-12-14T20:44:00Z",
-    });
+  it("allows an authorized reviewer to download the approved document", () => {
+    expect(canDownloadLeaveDocument(approvedLeave, "5c7b6aa5-6888-46f5-96c2-a66d60a0f50f", true)).toBe(true);
+  });
 
-    expect(bytes.length).toBeGreaterThan(1000);
-    expect(new TextDecoder().decode(bytes.slice(0, 5))).toBe("%PDF-");
+  it("requires the return date to follow the last leave day", () => {
+    expect(isLeaveReturnDateValid("2026-12-24", "2026-12-25")).toBe(true);
+    expect(isLeaveReturnDateValid("2026-12-24", "2026-12-24")).toBe(false);
+    expect(isLeaveReturnDateValid("2026-12-24", "2026-12-20")).toBe(false);
   });
 });

@@ -12,8 +12,8 @@ export interface WorkDocumentData extends WorkCertificateInput {
   approvedAt: string;
 }
 
-export function canDownloadWorkDocument(request: WorkRequestAccess, userId: string): boolean {
-  return request.user_id === userId && request.request_type === "work_certificate" && request.status === "approved";
+export function canDownloadWorkDocument(request: WorkRequestAccess, userId: string, isReviewer = false): boolean {
+  return (request.user_id === userId || isReviewer) && request.request_type === "work_certificate" && request.status === "approved";
 }
 
 export async function createWorkDocument(data: WorkDocumentData, assets: OfficialDocumentAssets): Promise<Uint8Array> {

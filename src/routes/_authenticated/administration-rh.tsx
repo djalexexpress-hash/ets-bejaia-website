@@ -6,6 +6,14 @@ import { BriefcaseBusiness, Check, Download, FileText, UserCheck, Users, X } fro
 import { toast } from "sonner";
 import { PageBanner } from "@/components/PageBanner";
 import { RequestStatusBadge } from "@/components/RequestStatusBadge";
+import { ApprovedDocumentPdf } from "@/components/ApprovedDocumentPdf";
+import {
+  CertificateReviewFields,
+  leaveCertificateFromRequest,
+  workCertificateFromRequest,
+  type CertificateRequestData,
+  type CertificateValues,
+} from "@/components/CertificateReviewFields";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/components/LanguageContext";
 import {
@@ -16,6 +24,8 @@ import {
   reviewMemberAccount,
 } from "@/lib/member.functions";
 import { APPLICATION_STATUSES } from "@/lib/request-schemas";
+import leaveTemplate from "@/assets/attestation-conge-officielle.pdf.asset.json";
+import workTemplate from "@/assets/attestation-travail-vierge.pdf.asset.json";
 
 export const Route = createFileRoute("/_authenticated/administration-rh")({
   head: () => ({
@@ -32,6 +42,17 @@ export const Route = createFileRoute("/_authenticated/administration-rh")({
 });
 
 type Tab = "accounts" | "applications" | "requests";
+type HrRequest = CertificateRequestData & {
+  id: string;
+  user_id: string;
+  email: string;
+  details: string;
+  start_date: string | null;
+  end_date: string | null;
+  status: string;
+  admin_note: string;
+  created_at: string;
+};
 
 function HrWorkspacePage() {
   const { t } = useLanguage();
@@ -44,6 +65,7 @@ function HrWorkspacePage() {
   const [tab, setTab] = useState<Tab>("accounts");
   const [busyId, setBusyId] = useState("");
   const [notes, setNotes] = useState<Record<string, string>>({});
+  const [certificates, setCertificates] = useState<Record<string, CertificateValues>>({});
 
   async function runAction(id: string, action: () => Promise<unknown>, success: string) {
     setBusyId(id);
@@ -52,7 +74,7 @@ function HrWorkspacePage() {
       toast.success(success);
       await refetch();
     } catch {
-      toast.error(t("L’action n’a pas pu être effectuée.", "تعذّر إتمام العملية."));
+      toast.error(t("L’action n’a pas pu être effectuée. Vérifiez les informations saisies.", "تعذّر إتمام العملية. تحقق من المعلومات المدخلة."));
     } finally {
       setBusyId("");
     }
@@ -68,6 +90,18 @@ function HrWorkspacePage() {
     } finally {
       setBusyId("");
     }
+  }
+
+  function submitRequestReview(request: HrRequest, status: "in_review" | "approved" | "rejected") {
+    const certificate = status !== "approved" ? {} : request.request_type === "leave"
+      ? { leaveCertificate: certificates[request.id]?.leave ?? leaveCertificateFromRequest(request) }
+      : { workCertificate: certificates[request.id]?.work ?? workCertificateFromRequest(request) };
+    return runAction(request.id, () => reviewRequest({ data: {
+      id: request.id,
+      status,
+      adminNote: notes[request.id] ?? request.admin_note,
+      ...certificate,
+    } }), t("Demande mise à jour.", "تم تحديث الطلب."));
   }
 
   const tabs: { id: Tab; label: string; count: number; icon: typeof Users }[] = [
@@ -108,13 +142,23 @@ function HrWorkspacePage() {
             </div>}
 
             {tab === "requests" && <div className="space-y-4">
+              <div className="rounded-xl border border-border bg-surface p-5">
+                <h2 className="font-display text-lg font-bold text-primary">{t("Modèles officiels vierges", "النماذج الرسمية الفارغة")}</h2>
+                <p className="mt-1 text-sm text-muted-foreground">{t("Téléchargez un modèle à imprimer ou renseignez une demande ci-dessous pour générer son attestation.", "حمّل نموذجًا للطباعة أو أدخل معلومات الطلب أدناه لإنشاء الشهادة.")}</p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <a href={leaveTemplate.url} download="attestation-conge-vierge.pdf" className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"><Download className="h-4 w-4" />{t("Attestation de congé vierge", "شهادة عطلة فارغة")}</a>
+                  <a href={workTemplate.url} download="attestation-travail-vierge.pdf" className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"><Download className="h-4 w-4" />{t("Attestation de travail vierge", "شهادة عمل فارغة")}</a>
+                </div>
+              </div>
               {data.requests.length === 0 ? <Empty text={t("Aucune demande interne reçue.", "لم يتم استلام أي طلب داخلي.")} /> : data.requests.map((request) => (
                 <article key={request.id} className="rounded-xl border border-border bg-card p-5">
                   <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-display text-lg font-bold text-primary">{request.request_type === "leave" ? t("Demande de congé", "طلب عطلة") : t("Certificat de travail", "شهادة عمل")}</h2><p className="mt-1 text-sm text-muted-foreground">{request.email}</p></div><RequestStatusBadge status={request.status} /></div>
                   {request.start_date && <p className="mt-3 text-sm font-medium">{t("Du", "من")} {request.start_date} {t("au", "إلى")} {request.end_date}</p>}
                   {request.details && <p className="mt-3 whitespace-pre-wrap rounded-lg bg-surface p-3 text-sm text-muted-foreground">{request.details}</p>}
+                  <CertificateReviewFields request={request} values={certificates[request.id]} onChange={(values) => setCertificates((current) => ({ ...current, [request.id]: values }))} />
                   <textarea aria-label={t("Réponse au demandeur", "الرد على صاحب الطلب")} value={notes[request.id] ?? request.admin_note} onChange={(event) => setNotes((current) => ({ ...current, [request.id]: event.target.value }))} maxLength={2000} rows={2} placeholder={t("Réponse ou précision pour l’employé…", "رد أو تفاصيل للموظف…")} className="mt-4 w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" />
-                  <div className="mt-3 flex flex-wrap gap-2">{(["in_review", "approved", "rejected"] as const).map((status) => <Button key={status} size="sm" variant={status === "rejected" ? "outline" : "default"} disabled={busyId === request.id} onClick={() => void runAction(request.id, () => reviewRequest({ data: { id: request.id, status, adminNote: notes[request.id] ?? request.admin_note } }), t("Demande mise à jour.", "تم تحديث الطلب."))}>{status === "in_review" ? t("Mettre en cours", "قيد المعالجة") : status === "approved" ? <><Check className="h-4 w-4" />{t("Accepter", "قبول")}</> : <><X className="h-4 w-4" />{t("Refuser", "رفض")}</>}</Button>)}</div>
+                  <div className="mt-3 flex flex-wrap gap-2">{(["in_review", "approved", "rejected"] as const).map((status) => <Button key={status} size="sm" variant={status === "rejected" ? "outline" : "default"} disabled={busyId === request.id} onClick={() => void submitRequestReview(request, status)}>{status === "in_review" ? t("Mettre en cours", "قيد المعالجة") : status === "approved" ? <><Check className="h-4 w-4" />{t("Accepter et générer", "قبول وإنشاء الشهادة")}</> : <><X className="h-4 w-4" />{t("Refuser", "رفض")}</>}</Button>)}</div>
+                  {request.status === "approved" && <ApprovedDocumentPdf requestId={request.id} requestType={request.request_type === "leave" ? "leave" : "work_certificate"} />}
                 </article>
               ))}
             </div>}
