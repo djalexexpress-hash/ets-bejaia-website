@@ -9,7 +9,6 @@ import {
   KeyRound,
   MapPin,
   Megaphone,
-  ParkingSquare,
   Route as RouteIcon,
   Repeat,
 } from "lucide-react";
@@ -48,7 +47,6 @@ export const Route = createFileRoute("/")({
 function ServiceIcon({ icon }: { icon: (typeof SERVICES_LIST)[number]["icon"] }) {
   if (icon === "bus") return <Bus className="h-6 w-6" />;
   if (icon === "megaphone") return <Megaphone className="h-6 w-6" />;
-  if (icon === "parking") return <ParkingSquare className="h-6 w-6" />;
   return <KeyRound className="h-6 w-6" />;
 }
 

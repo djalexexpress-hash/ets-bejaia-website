@@ -28,7 +28,7 @@ function PresentationPage() {
     t("Assurer le transport public urbain et suburbain de voyageurs sur la wilaya de Chlef.", "ضمان نقل حضري وشبه حضري موثوق للمسافرين عبر ولاية الشلف."),
     t("Garantir la régularité, la sécurité et l'accessibilité des trajets quotidiens.", "ضمان الدقة في المواعيد والسلامة وسهولة الوصول في كل رحلة يومية."),
     t("Maintenir et moderniser le parc roulant et les installations techniques.", "صيانة وتحديث أسطول المركبات ومنشآت الحظيرة."),
-    t("Développer les activités annexes (publicité sur bus, parking tiers, location avec chauffeur).", "تطوير الأنشطة الملحقة (الإشهار على الحافلات وتأجير الحافلات مع السائق)."),
+    t("Développer les activités annexes (publicité sur bus et location avec chauffeur).", "تطوير الأنشطة الملحقة (الإشهار على الحافلات وتأجير الحافلات مع السائق)."),
   ];
 
   return (

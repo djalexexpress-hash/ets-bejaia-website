@@ -7,7 +7,7 @@ export const Route = createFileRoute("/tarifs-activites-annexes")({
   head: () => ({
     meta: [
       { title: "Tarifs des activités annexes – E.T.U.C CHLEF" },
-      { name: "description", content: "Barème des activités annexes E.T.U.C Chlef : publicité sur bus, parking tiers et location avec chauffeur." },
+      { name: "description", content: "Barème des activités annexes E.T.U.C Chlef : publicité sur bus et location avec chauffeur." },
       { property: "og:title", content: "Tarifs des activités annexes – E.T.U.C CHLEF" },
       { property: "og:description", content: "Conditions et tarifs des prestations commerciales E.T.U.C Chlef." },
       { property: "og:type", content: "website" },
@@ -25,7 +25,7 @@ function TarifsAnnexesPage() {
       <PageBanner
         title={t("Tarifs des activités annexes", "تعريفات الأنشطة الملحقة")}
         subtitle={t(
-          "Prestations publicitaires, stationnement sécurisé et location de bus avec chauffeur.",
+          "Prestations publicitaires et location de bus avec chauffeur.",
           "الخدمات الإشهارية وتأجير الحافلات مع السائق."
         )}
       />

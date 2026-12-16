@@ -78,14 +78,6 @@ export const SERVICES_LIST = [
     descAr: "زيّنوا حافلاتنا بإعلاناتكم لضمان أقصى ظهور متنقل لحملاتكم عبر المدينة.",
   },
   {
-    id: "parking",
-    icon: "parking" as const,
-    titleFr: "Location Parking pour les tiers",
-    titleAr: "تأجير موقف السيارات للغير",
-    descFr: "Stationnement sécurisé au sein de notre parc pour véhicules lourds, utilitaires et flottes partenaires.",
-    descAr: "توقف آمن في حظيرتنا للمركبات الثقيلة والنفعية وأساطيل الشركاء.",
-  },
-  {
     id: "location-bus",
     icon: "key" as const,
     titleFr: "Location de bus avec chauffeur",
@@ -111,13 +103,6 @@ export const ANNEX_TARIFFS = [
     serviceAr: "تغليف إشهاري كامل (حافلة)",
     unitFr: "Par bus / trimestre",
     unitAr: "لكل حافلة / فصل",
-    price: "Sur devis",
-  },
-  {
-    serviceFr: "Location parking sécurisé (véhicule léger / utilitaire)",
-    serviceAr: "توقف آمن في الحظيرة (مركبة خفيفة / نفعية)",
-    unitFr: "Forfait mensuel",
-    unitAr: "اشتراك شهري",
     price: "Sur devis",
   },
   {

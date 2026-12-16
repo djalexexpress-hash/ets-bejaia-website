@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Bus, KeyRound, Megaphone, ParkingSquare } from "lucide-react";
+import { ArrowRight, Bus, KeyRound, Megaphone } from "lucide-react";
 import { PageBanner } from "@/components/PageBanner";
 import { useLanguage } from "@/components/LanguageContext";
 import { SERVICES_LIST } from "@/data/site-content";
@@ -8,7 +8,7 @@ export const Route = createFileRoute("/nos-services")({
   head: () => ({
     meta: [
       { title: "Nos services – E.T.U.C CHLEF" },
-      { name: "description", content: "Transport public de voyageurs, publicité sur bus, location parking tiers et location de bus avec chauffeur." },
+      { name: "description", content: "Transport public de voyageurs, publicité sur bus et location de bus avec chauffeur." },
       { property: "og:title", content: "Nos services – E.T.U.C CHLEF" },
       { property: "og:description", content: "Découvrez l'ensemble des prestations de transport et activités annexes de l'E.T.U.C Chlef." },
       { property: "og:type", content: "website" },
@@ -24,7 +24,6 @@ function NosServicesPage() {
   const renderIcon = (icon: (typeof SERVICES_LIST)[number]["icon"]) => {
     if (icon === "bus") return <Bus className="h-6 w-6" />;
     if (icon === "megaphone") return <Megaphone className="h-6 w-6" />;
-    if (icon === "parking") return <ParkingSquare className="h-6 w-6" />;
     return <KeyRound className="h-6 w-6" />;
   };
 
@@ -60,7 +59,7 @@ function NosServicesPage() {
               {t("Tarifs des activités annexes", "تعريفات الأنشطة الملحقة")}
             </h3>
             <p className="text-sm text-muted-foreground">
-              {t("Consultez les conditions tarifaires pour la publicité, le parking et la location de bus.", "اطلع على شروط التسعير للإشهار وتأجير الحافلات.")}
+              {t("Consultez les conditions tarifaires pour la publicité et la location de bus.", "اطلع على شروط التسعير للإشهار وتأجير الحافلات.")}
             </p>
           </div>
           <Link
