@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
-import { BriefcaseBusiness, Check, Download, FileText, UserCheck, Users, X } from "lucide-react";
+import { BriefcaseBusiness, Check, ChevronDown, ChevronUp, Download, FileText, UserCheck, Users, X } from "lucide-react";
 import { toast } from "sonner";
 import { PageBanner } from "@/components/PageBanner";
 import { RequestStatusBadge } from "@/components/RequestStatusBadge";
@@ -64,6 +64,8 @@ function HrWorkspacePage() {
   const { data, isLoading, error, refetch } = useQuery({ queryKey: ["hr-workspace"], queryFn: () => getWorkspace() });
   const [tab, setTab] = useState<Tab>("accounts");
   const [busyId, setBusyId] = useState("");
+  const [expandedApplicationId, setExpandedApplicationId] = useState<string | null>(null);
+  const [expandedRequestId, setExpandedRequestId] = useState<string | null>(null);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [certificates, setCertificates] = useState<Record<string, CertificateValues>>({});
 
@@ -143,15 +145,59 @@ function HrWorkspacePage() {
               ))}
             </div>}
 
-            {tab === "applications" && <div className="space-y-4">
-              {data.applications.length === 0 ? <Empty text={t("Aucune candidature reçue.", "لم يتم استلام أي ترشح.")} /> : data.applications.map((application) => (
-                <article key={application.id} className="rounded-xl border border-border bg-card p-5">
-                  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><div><h2 className="font-display text-lg font-bold text-primary">{application.full_name}</h2><p className="mt-1 font-medium text-azure">{application.position_title}</p><p className="mt-2 text-sm text-muted-foreground">{application.email} · {application.phone}</p></div><RequestStatusBadge status={application.status} /></div>
-                  {application.message && <p className="mt-4 whitespace-pre-wrap rounded-lg bg-surface p-3 text-sm text-muted-foreground">{application.message}</p>}
-                  <div className="mt-4 flex flex-wrap items-center gap-3"><Button size="sm" variant="outline" disabled={busyId === application.id} onClick={() => void openCv(application.id)}><Download className="h-4 w-4" />{t("Ouvrir le CV", "فتح السيرة الذاتية")}</Button><select aria-label={t("Statut de la candidature", "حالة الترشح")} value={application.status} disabled={busyId === application.id} onChange={(event) => void runAction(application.id, () => reviewApplication({ data: { id: application.id, status: event.target.value as typeof APPLICATION_STATUSES[number] } }), t("Candidature mise à jour.", "تم تحديث الترشح."))} className="rounded-lg border border-input bg-background px-3 py-2 text-sm">{APPLICATION_STATUSES.map((status) => <option key={status} value={status}>{status === "new" ? t("Nouvelle", "جديد") : status === "reviewed" ? t("Examinée", "تمت الدراسة") : status === "contacted" ? t("Contacté", "تم الاتصال") : t("Refusée", "مرفوض")}</option>)}</select><span className="text-xs text-muted-foreground">{new Date(application.created_at).toLocaleDateString("fr-FR")}</span></div>
-                </article>
-              ))}
-            </div>}
+            {tab === "applications" && (data.applications.length === 0 ? <Empty text={t("Aucune candidature reçue.", "لم يتم استلام أي ترشح.")} /> : (
+              <div className="overflow-hidden rounded-xl border border-border bg-card">
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[64rem] border-collapse text-start text-sm">
+                    <caption className="sr-only">{t("Liste des candidatures reçues", "قائمة الترشحات المستلمة")}</caption>
+                    <thead className="bg-surface text-xs uppercase tracking-wide text-muted-foreground">
+                      <tr>
+                        <th scope="col" className="px-5 py-4 text-start font-semibold">{t("Candidat", "المترشح")}</th>
+                        <th scope="col" className="px-5 py-4 text-start font-semibold">{t("Poste souhaité", "المنصب المرغوب")}</th>
+                        <th scope="col" className="px-5 py-4 text-start font-semibold">{t("Reçue le", "تاريخ الاستلام")}</th>
+                        <th scope="col" className="px-5 py-4 text-start font-semibold">{t("Statut", "الحالة")}</th>
+                        <th scope="col" className="px-5 py-4 text-start font-semibold">{t("Actions", "الإجراءات")}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {data.applications.map((application) => {
+                        const expanded = expandedApplicationId === application.id;
+                        return <Fragment key={application.id}>
+                          <tr className="align-top transition-colors hover:bg-surface/40">
+                            <td className="px-5 py-4">
+                              <p className="font-semibold text-primary">{application.full_name}</p>
+                              <a href={`mailto:${application.email}`} className="mt-1 block text-xs text-muted-foreground underline-offset-4 hover:underline">{application.email}</a>
+                              <a href={`tel:${application.phone}`} className="mt-1 block text-xs text-muted-foreground underline-offset-4 hover:underline">{application.phone}</a>
+                            </td>
+                            <td className="max-w-64 px-5 py-4 font-medium text-azure">{application.position_title}</td>
+                            <td className="whitespace-nowrap px-5 py-4 text-muted-foreground">{new Date(application.created_at).toLocaleDateString("fr-FR")}</td>
+                            <td className="whitespace-nowrap px-5 py-4"><RequestStatusBadge status={application.status} /></td>
+                            <td className="px-5 py-4">
+                              <div className="flex min-w-56 flex-col gap-2">
+                                <Button type="button" size="sm" variant="outline" aria-expanded={expanded} aria-controls={`application-details-${application.id}`} onClick={() => setExpandedApplicationId(expanded ? null : application.id)}>
+                                  {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                                  {expanded ? t("Masquer les détails", "إخفاء التفاصيل") : t("Voir les détails", "عرض التفاصيل")}
+                                </Button>
+                                <Button type="button" size="sm" variant="outline" disabled={busyId === application.id} onClick={() => void openCv(application.id)}><Download className="h-4 w-4" />{t("Ouvrir le CV", "فتح السيرة الذاتية")}</Button>
+                                <select aria-label={`${t("Statut de la candidature", "حالة الترشح")} — ${application.full_name}`} value={application.status} disabled={busyId === application.id} onChange={(event) => void runAction(application.id, () => reviewApplication({ data: { id: application.id, status: event.target.value as typeof APPLICATION_STATUSES[number] } }), t("Candidature mise à jour.", "تم تحديث الترشح."))} className="h-8 rounded-md border border-input bg-background px-3 text-xs">
+                                  {APPLICATION_STATUSES.map((status) => <option key={status} value={status}>{status === "new" ? t("Nouvelle", "جديد") : status === "reviewed" ? t("Examinée", "تمت الدراسة") : status === "contacted" ? t("Contacté", "تم الاتصال") : t("Refusée", "مرفوض")}</option>)}
+                                </select>
+                              </div>
+                            </td>
+                          </tr>
+                          {expanded && <tr id={`application-details-${application.id}`} className="bg-surface/50">
+                            <td colSpan={5} className="px-5 py-5">
+                              <h3 className="font-display text-base font-bold text-primary">{t("Présentation et expérience", "التقديم والخبرة")}</h3>
+                              <p className="mt-2 max-w-4xl whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">{application.message || t("Aucune présentation ajoutée par le candidat.", "لم يضف المترشح أي تقديم.")}</p>
+                            </td>
+                          </tr>}
+                        </Fragment>;
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))}
 
             {tab === "requests" && <div className="space-y-4">
               <div className="rounded-xl border border-border bg-surface p-5">
@@ -162,17 +208,58 @@ function HrWorkspacePage() {
                   <a href={workTemplate.url} download="attestation-travail-vierge.pdf" className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"><Download className="h-4 w-4" />{t("Attestation de travail vierge", "شهادة عمل فارغة")}</a>
                 </div>
               </div>
-              {data.requests.length === 0 ? <Empty text={t("Aucune demande interne reçue.", "لم يتم استلام أي طلب داخلي.")} /> : data.requests.map((request) => (
-                <article key={request.id} className="rounded-xl border border-border bg-card p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-display text-lg font-bold text-primary">{request.request_type === "leave" ? t("Demande de congé", "طلب عطلة") : t("Certificat de travail", "شهادة عمل")}</h2><p className="mt-1 text-sm text-muted-foreground">{request.email}</p></div><RequestStatusBadge status={request.status} /></div>
-                  {request.start_date && <p className="mt-3 text-sm font-medium">{t("Du", "من")} {request.start_date} {t("au", "إلى")} {request.end_date}</p>}
-                  {request.details && <p className="mt-3 whitespace-pre-wrap rounded-lg bg-surface p-3 text-sm text-muted-foreground">{request.details}</p>}
-                  <CertificateReviewFields request={request} values={certificates[request.id]} onChange={(values) => setCertificates((current) => ({ ...current, [request.id]: values }))} />
-                  <textarea aria-label={t("Réponse au demandeur", "الرد على صاحب الطلب")} value={notes[request.id] ?? request.admin_note} onChange={(event) => setNotes((current) => ({ ...current, [request.id]: event.target.value }))} maxLength={2000} rows={2} placeholder={t("Réponse ou précision pour l’employé…", "رد أو تفاصيل للموظف…")} className="mt-4 w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" />
-                  <div className="mt-3 flex flex-wrap gap-2">{(["in_review", "approved", "rejected"] as const).map((status) => <Button key={status} size="sm" variant={status === "rejected" ? "outline" : "default"} disabled={busyId === request.id} onClick={() => void submitRequestReview(request, status)}>{status === "in_review" ? t("Mettre en cours", "قيد المعالجة") : status === "approved" ? <><Check className="h-4 w-4" />{t("Accepter et générer", "قبول وإنشاء الشهادة")}</> : <><X className="h-4 w-4" />{t("Refuser", "رفض")}</>}</Button>)}</div>
-                  {request.status === "approved" && <ApprovedDocumentPdf requestId={request.id} requestType={request.request_type === "leave" ? "leave" : "work_certificate"} />}
-                </article>
-              ))}
+              {data.requests.length === 0 ? <Empty text={t("Aucune demande interne reçue.", "لم يتم استلام أي طلب داخلي.")} /> : (
+                <div className="overflow-hidden rounded-xl border border-border bg-card">
+                  <div className="overflow-x-auto">
+                    <table className="w-full min-w-[64rem] border-collapse text-start text-sm">
+                      <caption className="sr-only">{t("Liste des demandes internes des employés", "قائمة الطلبات الداخلية للموظفين")}</caption>
+                      <thead className="bg-surface text-xs uppercase tracking-wide text-muted-foreground">
+                        <tr>
+                          <th scope="col" className="px-5 py-4 text-start font-semibold">{t("Demandeur", "صاحب الطلب")}</th>
+                          <th scope="col" className="px-5 py-4 text-start font-semibold">{t("Type de demande", "نوع الطلب")}</th>
+                          <th scope="col" className="px-5 py-4 text-start font-semibold">{t("Période", "الفترة")}</th>
+                          <th scope="col" className="px-5 py-4 text-start font-semibold">{t("Statut", "الحالة")}</th>
+                          <th scope="col" className="px-5 py-4 text-start font-semibold">{t("Actions", "الإجراءات")}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-border">
+                        {data.requests.map((request) => {
+                          const expanded = expandedRequestId === request.id;
+                          return <Fragment key={request.id}>
+                            <tr className="align-top transition-colors hover:bg-surface/40">
+                              <td className="px-5 py-4">
+                                <a href={`mailto:${request.email}`} className="font-semibold text-primary underline-offset-4 hover:underline">{request.email}</a>
+                                <p className="mt-1 whitespace-nowrap text-xs text-muted-foreground">{t("Reçue le", "تاريخ الاستلام")} {new Date(request.created_at).toLocaleDateString("fr-FR")}</p>
+                              </td>
+                              <td className="whitespace-nowrap px-5 py-4 font-medium text-azure">{request.request_type === "leave" ? t("Demande de congé", "طلب عطلة") : t("Certificat de travail", "شهادة عمل")}</td>
+                              <td className="whitespace-nowrap px-5 py-4 text-muted-foreground">{request.start_date ? <>{request.start_date}<span className="mx-1.5">→</span>{request.end_date}</> : t("Non applicable", "غير مطبق")}</td>
+                              <td className="whitespace-nowrap px-5 py-4"><RequestStatusBadge status={request.status} /></td>
+                              <td className="px-5 py-4">
+                                <Button type="button" size="sm" variant={expanded ? "secondary" : "outline"} aria-expanded={expanded} aria-controls={`request-details-${request.id}`} onClick={() => setExpandedRequestId(expanded ? null : request.id)}>
+                                  {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                                  {expanded ? t("Fermer le traitement", "إغلاق المعالجة") : t("Traiter la demande", "معالجة الطلب")}
+                                </Button>
+                              </td>
+                            </tr>
+                            {expanded && <tr id={`request-details-${request.id}`} className="bg-surface/50">
+                              <td colSpan={5} className="px-5 py-5">
+                                <div className="rounded-xl border border-border bg-card p-5">
+                                  <h3 className="font-display text-lg font-bold text-primary">{t("Traitement de la demande", "معالجة الطلب")}</h3>
+                                  {request.details && <p className="mt-3 whitespace-pre-wrap rounded-lg bg-surface p-3 text-sm text-muted-foreground">{request.details}</p>}
+                                  <CertificateReviewFields request={request} values={certificates[request.id]} onChange={(values) => setCertificates((current) => ({ ...current, [request.id]: values }))} />
+                                  <textarea aria-label={`${t("Réponse au demandeur", "الرد على صاحب الطلب")} — ${request.email}`} value={notes[request.id] ?? request.admin_note} onChange={(event) => setNotes((current) => ({ ...current, [request.id]: event.target.value }))} maxLength={2000} rows={2} placeholder={t("Réponse ou précision pour l’employé…", "رد أو تفاصيل للموظف…")} className="mt-4 w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" />
+                                  <div className="mt-3 flex flex-wrap gap-2">{(["in_review", "approved", "rejected"] as const).map((status) => <Button type="button" key={status} size="sm" variant={status === "rejected" ? "outline" : "default"} disabled={busyId === request.id} onClick={() => void submitRequestReview(request, status)}>{status === "in_review" ? t("Mettre en cours", "قيد المعالجة") : status === "approved" ? <><Check className="h-4 w-4" />{t("Accepter et générer", "قبول وإنشاء الشهادة")}</> : <><X className="h-4 w-4" />{t("Refuser", "رفض")}</>}</Button>)}</div>
+                                  {request.status === "approved" && <ApprovedDocumentPdf requestId={request.id} requestType={request.request_type === "leave" ? "leave" : "work_certificate"} />}
+                                </div>
+                              </td>
+                            </tr>}
+                          </Fragment>;
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
             </div>}
           </>
         )}
