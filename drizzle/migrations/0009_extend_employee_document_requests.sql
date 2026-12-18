@@ -1,0 +1,3 @@
+ALTER TABLE public.employee_requests DROP CONSTRAINT employee_requests_request_type_check, DROP CONSTRAINT employee_requests_check;
+ALTER TABLE public.employee_requests ADD CONSTRAINT employee_requests_request_type_check CHECK (request_type IN ('work_certificate','leave','absence_recovery','exit_authorization','salary_certificate','mission_order','salary_advance'));
+ALTER TABLE public.employee_requests ADD CONSTRAINT employee_requests_check CHECK ((request_type = 'leave' AND start_date IS NOT NULL AND end_date IS NOT NULL AND end_date >= start_date) OR (request_type <> 'leave' AND start_date IS NULL AND end_date IS NULL));

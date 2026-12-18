@@ -23,7 +23,7 @@ import {
   reviewJobApplication,
   reviewMemberAccount,
 } from "@/lib/member.functions";
-import { APPLICATION_STATUSES } from "@/lib/request-schemas";
+import { APPLICATION_STATUSES, EMPLOYEE_DOCUMENTS, employeeDocumentLabel, hasOfficialCertificate } from "@/lib/request-schemas";
 import leaveTemplate from "@/assets/attestation-conge-officielle.pdf.asset.json";
 import workTemplate from "@/assets/attestation-travail-vierge.pdf.asset.json";
 
@@ -109,7 +109,7 @@ function HrWorkspacePage() {
   function submitRequestReview(request: HrRequest, status: "in_review" | "approved" | "rejected") {
     const certificate = status !== "approved" ? {} : request.request_type === "leave"
       ? { leaveCertificate: certificates[request.id]?.leave ?? leaveCertificateFromRequest(request) }
-      : { workCertificate: certificates[request.id]?.work ?? workCertificateFromRequest(request) };
+      : request.request_type === "work_certificate" ? { workCertificate: certificates[request.id]?.work ?? workCertificateFromRequest(request) } : {};
     return runAction(request.id, () => reviewRequest({ data: {
       id: request.id,
       status,
@@ -206,6 +206,7 @@ function HrWorkspacePage() {
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a href={leaveTemplate.url} download="attestation-conge-vierge.pdf" className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"><Download className="h-4 w-4" />{t("Attestation de congé vierge", "شهادة عطلة فارغة")}</a>
                   <a href={workTemplate.url} download="attestation-travail-vierge.pdf" className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"><Download className="h-4 w-4" />{t("Attestation de travail vierge", "شهادة عمل فارغة")}</a>
+                  {EMPLOYEE_DOCUMENTS.filter((document) => !hasOfficialCertificate(document.type)).map((document) => <a key={document.type} href={`/downloads/${document.type}-provisoire.pdf`} download={`${document.type}-provisoire.pdf`} className="inline-flex items-center gap-2 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium"><Download className="h-4 w-4" />{t(document.fr, document.ar)} — {t("modèle provisoire", "نموذج مؤقت")}</a>)}
                 </div>
               </div>
               {data.requests.length === 0 ? <Empty text={t("Aucune demande interne reçue.", "لم يتم استلام أي طلب داخلي.")} /> : (
@@ -231,7 +232,7 @@ function HrWorkspacePage() {
                                 <a href={`mailto:${request.email}`} className="font-semibold text-primary underline-offset-4 hover:underline">{request.email}</a>
                                 <p className="mt-1 whitespace-nowrap text-xs text-muted-foreground">{t("Reçue le", "تاريخ الاستلام")} {new Date(request.created_at).toLocaleDateString("fr-FR")}</p>
                               </td>
-                              <td className="whitespace-nowrap px-5 py-4 font-medium text-azure">{request.request_type === "leave" ? t("Demande de congé", "طلب عطلة") : t("Certificat de travail", "شهادة عمل")}</td>
+                              <td className="whitespace-nowrap px-5 py-4 font-medium text-azure">{employeeDocumentLabel(request.request_type, t)}</td>
                               <td className="whitespace-nowrap px-5 py-4 text-muted-foreground">{request.start_date ? <>{request.start_date}<span className="mx-1.5">→</span>{request.end_date}</> : t("Non applicable", "غير مطبق")}</td>
                               <td className="whitespace-nowrap px-5 py-4"><RequestStatusBadge status={request.status} /></td>
                               <td className="px-5 py-4">
@@ -248,8 +249,8 @@ function HrWorkspacePage() {
                                   {request.details && <p className="mt-3 whitespace-pre-wrap rounded-lg bg-surface p-3 text-sm text-muted-foreground">{request.details}</p>}
                                   <CertificateReviewFields request={request} values={certificates[request.id]} onChange={(values) => setCertificates((current) => ({ ...current, [request.id]: values }))} />
                                   <textarea aria-label={`${t("Réponse au demandeur", "الرد على صاحب الطلب")} — ${request.email}`} value={notes[request.id] ?? request.admin_note} onChange={(event) => setNotes((current) => ({ ...current, [request.id]: event.target.value }))} maxLength={2000} rows={2} placeholder={t("Réponse ou précision pour l’employé…", "رد أو تفاصيل للموظف…")} className="mt-4 w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm" />
-                                  <div className="mt-3 flex flex-wrap gap-2">{(["in_review", "approved", "rejected"] as const).map((status) => <Button type="button" key={status} size="sm" variant={status === "rejected" ? "outline" : "default"} disabled={busyId === request.id} onClick={() => void submitRequestReview(request, status)}>{status === "in_review" ? t("Mettre en cours", "قيد المعالجة") : status === "approved" ? <><Check className="h-4 w-4" />{t("Accepter et générer", "قبول وإنشاء الشهادة")}</> : <><X className="h-4 w-4" />{t("Refuser", "رفض")}</>}</Button>)}</div>
-                                  {request.status === "approved" && <ApprovedDocumentPdf requestId={request.id} requestType={request.request_type === "leave" ? "leave" : "work_certificate"} />}
+                                  <div className="mt-3 flex flex-wrap gap-2">{(["in_review", "approved", "rejected"] as const).map((status) => <Button type="button" key={status} size="sm" variant={status === "rejected" ? "outline" : "default"} disabled={busyId === request.id} onClick={() => void submitRequestReview(request, status)}>{status === "in_review" ? t("Mettre en cours", "قيد المعالجة") : status === "approved" ? <><Check className="h-4 w-4" />{hasOfficialCertificate(request.request_type) ? t("Accepter et générer", "قبول وإنشاء الشهادة") : t("Accepter", "قبول")}</> : <><X className="h-4 w-4" />{t("Refuser", "رفض")}</>}</Button>)}</div>
+                                  {request.status === "approved" && hasOfficialCertificate(request.request_type) && <ApprovedDocumentPdf requestId={request.id} requestType={request.request_type} />}
                                 </div>
                               </td>
                             </tr>}

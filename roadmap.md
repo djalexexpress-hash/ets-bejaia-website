@@ -14,3 +14,7 @@
 - [x] Attribuer le rôle RH au compte réel désigné par l’utilisateur
 - [x] Intégrer les attestations officielles de congé et de travail : modèles vierges RH et PDF préremplis après acceptation
 - [ ] Demander les prochaines photos à l'utilisateur (plan du réseau, photos pour services/galerie/actualités)
+- [x] Ajouter les six catégories de documents et leur envoi aux RH ; vérifier les choix, les règles et les accès aux modèles.
+- [x] Fournir les modèles vierges provisoires des nouveaux documents, conformément au choix de l’utilisateur.
+
+- [x] Créer cinq modèles PDF provisoires vierges et vérifier leurs téléchargements.

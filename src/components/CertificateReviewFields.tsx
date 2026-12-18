@@ -101,6 +101,8 @@ export function CertificateReviewFields({ request, values, onChange }: {
     </fieldset>;
   }
 
+  if (request.request_type !== "work_certificate") return null;
+
   const certificate = values?.work ?? workCertificateFromRequest(request);
   const update = (patch: Partial<WorkCertificateInput>) => onChange({ work: { ...certificate, ...patch } });
   return <fieldset className="mt-5 rounded-xl border border-border bg-surface/60 p-4">
