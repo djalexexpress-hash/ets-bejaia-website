@@ -18,3 +18,5 @@
 - [x] Fournir les modèles vierges provisoires des nouveaux documents, conformément au choix de l’utilisateur.
 
 - [x] Créer cinq modèles PDF provisoires vierges et vérifier leurs téléchargements.
+
+- [x] Ajouter les PDF préremplis de salaire après acceptation RH ; vérifier les champs RH, les téléchargements simulés et les règles d’accès.

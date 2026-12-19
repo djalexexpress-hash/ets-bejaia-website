@@ -33,7 +33,7 @@ describe("Candidatures et demandes internes", () => {
 
   it.each(["absence_recovery", "exit_authorization", "salary_certificate", "mission_order", "salary_advance"])("accepte la nouvelle demande %s sans la confondre avec une attestation de travail", (requestType) => {
     expect(employeeRequestSchema.safeParse({ requestType, details: "Précisions pour les RH" }).success).toBe(true);
-    expect(hasOfficialCertificate(requestType)).toBe(false);
+    expect(hasOfficialCertificate(requestType)).toBe(requestType === "salary_certificate" || requestType === "salary_advance");
   });
 
   it("refuse un type de demande inconnu", () => {

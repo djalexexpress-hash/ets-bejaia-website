@@ -1,0 +1,1 @@
+ALTER TABLE public.employee_requests ADD COLUMN salary_document jsonb; ALTER TABLE public.employee_requests ADD CONSTRAINT salary_document_object CHECK (salary_document IS NULL OR (jsonb_typeof(salary_document) = 'object' AND request_type IN ('salary_certificate', 'salary_advance')));

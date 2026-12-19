@@ -1,3 +1,4 @@
+import { salaryCertificateFromStored } from "@/lib/certificate-schemas";
 import { Fragment, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -109,7 +110,7 @@ function HrWorkspacePage() {
   function submitRequestReview(request: HrRequest, status: "in_review" | "approved" | "rejected") {
     const certificate = status !== "approved" ? {} : request.request_type === "leave"
       ? { leaveCertificate: certificates[request.id]?.leave ?? leaveCertificateFromRequest(request) }
-      : request.request_type === "work_certificate" ? { workCertificate: certificates[request.id]?.work ?? workCertificateFromRequest(request) } : {};
+      : request.request_type === "work_certificate" ? { workCertificate: certificates[request.id]?.work ?? workCertificateFromRequest(request) } : request.request_type === "salary_certificate" || request.request_type === "salary_advance" ? { salaryCertificate: certificates[request.id]?.salary ?? salaryCertificateFromStored(request.salary_document) } : {};
     return runAction(request.id, () => reviewRequest({ data: {
       id: request.id,
       status,
@@ -206,7 +207,7 @@ function HrWorkspacePage() {
                 <div className="mt-4 flex flex-wrap gap-3">
                   <a href={leaveTemplate.url} download="attestation-conge-vierge.pdf" className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"><Download className="h-4 w-4" />{t("Attestation de congé vierge", "شهادة عطلة فارغة")}</a>
                   <a href={workTemplate.url} download="attestation-travail-vierge.pdf" className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"><Download className="h-4 w-4" />{t("Attestation de travail vierge", "شهادة عمل فارغة")}</a>
-                  {EMPLOYEE_DOCUMENTS.filter((document) => !hasOfficialCertificate(document.type)).map((document) => <a key={document.type} href={`/downloads/${document.type}-provisoire.pdf`} download={`${document.type}-provisoire.pdf`} className="inline-flex items-center gap-2 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium"><Download className="h-4 w-4" />{t(document.fr, document.ar)} — {t("modèle provisoire", "نموذج مؤقت")}</a>)}
+                  {EMPLOYEE_DOCUMENTS.filter((document) => document.type !== "leave" && document.type !== "work_certificate").map((document) => <a key={document.type} href={`/downloads/${document.type}-provisoire.pdf`} download={`${document.type}-provisoire.pdf`} className="inline-flex items-center gap-2 rounded-md border border-input bg-background px-4 py-2 text-sm font-medium"><Download className="h-4 w-4" />{t(document.fr, document.ar)} — {t("modèle provisoire", "نموذج مؤقت")}</a>)}
                 </div>
               </div>
               {data.requests.length === 0 ? <Empty text={t("Aucune demande interne reçue.", "لم يتم استلام أي طلب داخلي.")} /> : (

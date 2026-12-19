@@ -3,7 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { confirmEmailOnApproval } from "@/lib/account-approval";
 import { isIndependentReview } from "@/lib/review-rules";
-import { isLeaveReturnDateValid, leaveCertificateSchema, workCertificateSchema } from "@/lib/certificate-schemas";
+import { isLeaveReturnDateValid, leaveCertificateSchema, workCertificateSchema, salaryCertificateSchema } from "@/lib/certificate-schemas";
 import type { Database } from "@/integrations/supabase/types";
 import {
   APPLICATION_STATUSES,
@@ -160,7 +160,7 @@ export const getHrWorkspace = createServerFn({ method: "GET" })
         .order("created_at", { ascending: false }),
       context.supabase
         .from("employee_requests")
-        .select("id, user_id, request_type, details, start_date, end_date, status, admin_note, created_at, leave_document_number, leave_employee_name, leave_employee_number, leave_job_title, leave_department, leave_type, leave_return_date, work_document_number, work_employee_name_ar, work_employee_name_fr, work_birth_date, work_birth_place, work_hire_date, work_job_title_ar, work_job_title_fr, work_social_security_number, work_reason")
+        .select("id, user_id, request_type, details, start_date, end_date, status, admin_note, created_at, leave_document_number, leave_employee_name, leave_employee_number, leave_job_title, leave_department, leave_type, leave_return_date, work_document_number, work_employee_name_ar, work_employee_name_fr, work_birth_date, work_birth_place, work_hire_date, work_job_title_ar, work_job_title_fr, work_social_security_number, work_reason, salary_document")
         .order("created_at", { ascending: false }),
     ]);
     if (accountsResult.error || applicationsResult.error || requestsResult.error) {
@@ -218,6 +218,7 @@ export const reviewEmployeeRequest = createServerFn({ method: "POST" })
     adminNote: z.string().trim().max(2000).default(""),
     leaveCertificate: leaveCertificateSchema.optional(),
     workCertificate: workCertificateSchema.optional(),
+    salaryCertificate: salaryCertificateSchema.optional(),
   }).parse(data))
   .handler(async ({ data, context }) => {
     const { data: isHr } = await context.supabase.rpc("has_permission", { _user_id: context.userId, _permission: "requests.review" });
@@ -267,6 +268,10 @@ export const reviewEmployeeRequest = createServerFn({ method: "POST" })
         work_reason: data.workCertificate.reason,
         work_approved_at: new Date().toISOString(),
       });
+    }
+    if (data.status === "approved" && (request.request_type === "salary_certificate" || request.request_type === "salary_advance")) {
+      if (!data.salaryCertificate) throw new Error("Renseignez les informations de l’employé avant d’accepter.");
+      update.salary_document = { ...data.salaryCertificate, approvedAt: new Date().toISOString() };
     }
     const { error } = await context.supabase
       .from("employee_requests")

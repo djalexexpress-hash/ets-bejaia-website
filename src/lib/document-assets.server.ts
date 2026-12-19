@@ -19,3 +19,7 @@ export async function loadOfficialDocumentAssets(kind: "leave" | "work"): Promis
   ]);
   return { templateBytes, fontBytes };
 }
+
+export async function loadDocumentFont(): Promise<Uint8Array> {
+  return fetchAsset(getRequest().url, arabicFont.url);
+}

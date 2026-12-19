@@ -33,3 +33,18 @@ export type WorkCertificateInput = z.infer<typeof workCertificateSchema>;
 export function isLeaveReturnDateValid(endDate: string, returnDate: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(endDate) && returnDate > endDate;
 }
+
+export const salaryCertificateSchema = z.object({
+  documentNumber,
+  employeeName: requiredText("Le nom de l’employé"),
+  employeeNumber: z.string().trim().min(1).max(60),
+  jobTitle: requiredText("La fonction"),
+  department: requiredText("Le service"),
+  amount: z.string().trim().max(20).regex(/^$|^[0-9]{1,12}([.,][0-9]{1,2})?$/, "Le montant doit être un nombre positif.").default(""),
+  period: z.string().trim().max(120).default(""),
+});
+export type SalaryCertificateInput = z.infer<typeof salaryCertificateSchema>;
+export function salaryCertificateFromStored(value: unknown): SalaryCertificateInput {
+  const parsed = salaryCertificateSchema.safeParse(value);
+  return parsed.success ? parsed.data : { documentNumber: "", employeeName: "", employeeNumber: "", jobTitle: "", department: "", amount: "", period: "" };
+}

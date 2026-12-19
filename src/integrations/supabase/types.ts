@@ -31,6 +31,7 @@ export type Database = {
           leave_type: string | null
           request_type: string
           reviewed_by: string | null
+          salary_document: Json | null
           start_date: string | null
           status: string
           updated_at: string
@@ -64,6 +65,7 @@ export type Database = {
           leave_type?: string | null
           request_type: string
           reviewed_by?: string | null
+          salary_document?: Json | null
           start_date?: string | null
           status?: string
           updated_at?: string
@@ -96,6 +98,7 @@ export type Database = {
           leave_type?: string | null
           request_type?: string
           reviewed_by?: string | null
+          salary_document?: Json | null
           start_date?: string | null
           status?: string
           updated_at?: string

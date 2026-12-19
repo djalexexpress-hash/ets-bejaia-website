@@ -1,8 +1,10 @@
+import { salaryCertificateFromStored, type SalaryCertificateInput } from "@/lib/certificate-schemas";
 import type { LeaveCertificateInput, WorkCertificateInput } from "@/lib/certificate-schemas";
 import { useLanguage } from "@/components/LanguageContext";
 
 export interface CertificateRequestData {
   request_type: string;
+  salary_document?: unknown;
   leave_document_number: string | null;
   leave_employee_name: string | null;
   leave_employee_number: string | null;
@@ -25,6 +27,7 @@ export interface CertificateRequestData {
 export type CertificateValues = {
   leave?: LeaveCertificateInput;
   work?: WorkCertificateInput;
+  salary?: SalaryCertificateInput;
 };
 
 export function leaveCertificateFromRequest(request: CertificateRequestData): LeaveCertificateInput {
@@ -101,6 +104,23 @@ export function CertificateReviewFields({ request, values, onChange }: {
     </fieldset>;
   }
 
+  if (request.request_type === "salary_certificate" || request.request_type === "salary_advance") {
+    const certificate = values?.salary ?? salaryCertificateFromStored(request.salary_document);
+    const update = (patch: Partial<SalaryCertificateInput>) => onChange({ salary: { ...certificate, ...patch } });
+    return <fieldset className="mt-5 rounded-xl border border-border bg-surface/60 p-4">
+      <legend className="px-2 font-display text-base font-bold text-primary">{t("Informations du document de salaire", "معلومات وثيقة الراتب")}</legend>
+      <p className="mb-4 text-sm text-muted-foreground">{t("PDF provisoire en français. Complétez l’identité avant acceptation. Les montants et périodes non renseignés seront signalés, sans signature ni cachet.", "ملف مؤقت باللغة الفرنسية. أكمل الهوية قبل القبول. تُذكر المبالغ والفترات غير المحددة دون توقيع أو ختم.")}</p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <TextField label={t("Numéro du document", "رقم الوثيقة")} value={certificate.documentNumber} onChange={(documentNumber) => update({ documentNumber })} maxLength={50} />
+        <TextField label={t("Nom complet de l’employé", "الاسم الكامل للموظف")} value={certificate.employeeName} onChange={(employeeName) => update({ employeeName })} />
+        <TextField label={t("Numéro d’enregistrement", "رقم التسجيل")} value={certificate.employeeNumber} onChange={(employeeNumber) => update({ employeeNumber })} maxLength={60} />
+        <TextField label={t("Fonction", "الوظيفة")} value={certificate.jobTitle} onChange={(jobTitle) => update({ jobTitle })} />
+        <TextField label={t("Service", "المصلحة")} value={certificate.department} onChange={(department) => update({ department })} />
+        <TextField label={request.request_type === "salary_advance" ? t("Montant de l’avance en DA (facultatif)", "مبلغ التسبيق بالدينار (اختياري)") : t("Salaire en DA (facultatif)", "الراتب بالدينار (اختياري)")} value={certificate.amount} onChange={(amount) => update({ amount })} maxLength={20} />
+        <TextField label={t("Période concernée (facultatif)", "الفترة المعنية (اختياري)")} value={certificate.period} onChange={(period) => update({ period })} />
+      </div>
+    </fieldset>;
+  }
   if (request.request_type !== "work_certificate") return null;
 
   const certificate = values?.work ?? workCertificateFromRequest(request);

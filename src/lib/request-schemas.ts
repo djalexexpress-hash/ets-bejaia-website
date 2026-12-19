@@ -34,8 +34,8 @@ export function employeeDocumentLabel(type: string, t: (fr: string, ar: string) 
   return document ? t(document.fr, document.ar) : t("Demande administrative", "طلب إداري");
 }
 
-export function hasOfficialCertificate(type: string): type is "leave" | "work_certificate" {
-  return type === "leave" || type === "work_certificate";
+export function hasOfficialCertificate(type: string): type is "leave" | "work_certificate" | "salary_certificate" | "salary_advance" {
+  return type === "leave" || type === "work_certificate" || type === "salary_certificate" || type === "salary_advance";
 }
 
 export const employeeRequestSchema = z.object({
