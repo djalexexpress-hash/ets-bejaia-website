@@ -32,18 +32,25 @@ function GaleriePage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {GALLERY_PHOTOS.map((photo) => (
-            <figure key={photo.id} className="overflow-hidden rounded-xl border border-border bg-card shadow-xs">
+            <figure
+              key={photo.id}
+              className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-xs"
+            >
               <img
                 src={photo.src}
                 alt={t(photo.titleFr, photo.titleAr)}
+                loading="lazy"
                 className="aspect-[4/3] w-full object-cover"
               />
-              <figcaption className="p-4">
+              <figcaption className="flex flex-1 flex-col p-5">
                 <span className="text-xs font-bold uppercase tracking-wider text-azure">
                   {t(photo.categoryFr, photo.categoryAr)}
                 </span>
                 <p className="mt-1 font-display text-base font-bold text-primary">
                   {t(photo.titleFr, photo.titleAr)}
+                </p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {t(photo.descFr, photo.descAr)}
                 </p>
               </figcaption>
             </figure>

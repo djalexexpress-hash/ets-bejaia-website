@@ -2,6 +2,11 @@ import etucLogoAsset from "@/assets/etuc-chlef-logo.jpeg.asset.json";
 import etucHeroHeaderAsset from "@/assets/etuc-hero-header.jpeg.asset.json";
 import etucYutongBusAsset from "@/assets/etuc-yutong-bus.jpg.asset.json";
 import etucFleetLineupAsset from "@/assets/etuc-fleet-lineup.jpg.asset.json";
+import etucBusQuartierPortraitAsset from "@/assets/etuc-bus-quartier-portrait.jpeg.asset.json";
+import etucBusQuartierArriveeAsset from "@/assets/etuc-bus-quartier-arrivee.jpeg.asset.json";
+import etucBusAgentsAsset from "@/assets/etuc-bus-agents.jpeg.asset.json";
+import etucBusDesserteQuartierAsset from "@/assets/etuc-bus-desserte-quartier.jpeg.asset.json";
+import etucBusArretQuartierAsset from "@/assets/etuc-bus-arret-quartier.jpeg.asset.json";
 
 export const SITE_BRAND = {
   name: "E.T.U.C CHLEF",
@@ -177,6 +182,8 @@ export const GALLERY_PHOTOS = [
     src: etucHeroHeaderAsset.url,
     titleFr: "Campagne citoyenne E.T.U.C Chlef",
     titleAr: "الحملة المواطنية لمؤسسة النقل الحضري بالشلف",
+    descFr: "Une campagne de sensibilisation pour rappeler que la protection des bus est l’affaire de tous.",
+    descAr: "حملة توعوية تذكّر بأن حماية الحافلات مسؤولية مشتركة بين الجميع.",
     categoryFr: "Communication",
     categoryAr: "حملات",
   },
@@ -185,6 +192,8 @@ export const GALLERY_PHOTOS = [
     src: etucYutongBusAsset.url,
     titleFr: "Bus urbain Yutong E.T.U.C Chlef",
     titleAr: "حافلة يوتونغ الحضرية لمؤسسة النقل الحضري بالشلف",
+    descFr: "Un aperçu des bus Yutong qui assurent les déplacements urbains et suburbains à Chlef.",
+    descAr: "لمحة عن حافلات يوتونغ التي تؤمّن التنقلات الحضرية وشبه الحضرية في الشلف.",
     categoryFr: "Flotte",
     categoryAr: "الأسطول",
   },
@@ -193,7 +202,59 @@ export const GALLERY_PHOTOS = [
     src: etucFleetLineupAsset.url,
     titleFr: "Alignement de la flotte au parc E.T.U.C",
     titleAr: "اصطفاف الأسطول في حظيرة المؤسسة",
+    descFr: "La flotte est rassemblée au parc pour les opérations d’entretien et de préparation des services.",
+    descAr: "يتم تجميع الأسطول في الحظيرة لإجراء عمليات الصيانة والتحضير للخدمة.",
     categoryFr: "Parc & Exploitation",
     categoryAr: "الحظيرة والاستغلال",
+  },
+  {
+    id: "gal-4",
+    src: etucBusQuartierPortraitAsset.url,
+    titleFr: "Au cœur des quartiers",
+    titleAr: "في قلب الأحياء",
+    descFr: "Un bus de l’E.T.U.C Chlef circule dans une rue résidentielle pour rapprocher le service des habitants.",
+    descAr: "حافلة تابعة لمؤسسة النقل الحضري بالشلف تسير في شارع سكني لتقريب الخدمة من المواطنين.",
+    categoryFr: "Desserte urbaine",
+    categoryAr: "النقل الحضري",
+  },
+  {
+    id: "gal-5",
+    src: etucBusQuartierArriveeAsset.url,
+    titleFr: "Les bus au quotidien",
+    titleAr: "الحافلات في الخدمة اليومية",
+    descFr: "Un moment du service quotidien, avec un bus aux couleurs de l’entreprise dans un quartier de Chlef.",
+    descAr: "لقطة من الخدمة اليومية لحافلة تحمل ألوان المؤسسة في أحد أحياء الشلف.",
+    categoryFr: "Vie du réseau",
+    categoryAr: "يوميات الشبكة",
+  },
+  {
+    id: "gal-6",
+    src: etucBusAgentsAsset.url,
+    titleFr: "Aux côtés des voyageurs",
+    titleAr: "إلى جانب المسافرين",
+    descFr: "Un bus en desserte urbaine, avec des agents présents à proximité pour accompagner le fonctionnement du service.",
+    descAr: "حافلة في خدمة حضرية مع تواجد أعوان المؤسسة بالقرب منها لمرافقة سير العمل.",
+    categoryFr: "Équipes & service",
+    categoryAr: "الأعوان والخدمة",
+  },
+  {
+    id: "gal-7",
+    src: etucBusDesserteQuartierAsset.url,
+    titleFr: "Relier les quartiers",
+    titleAr: "ربط أحياء الشلف",
+    descFr: "Les lignes urbaines contribuent à relier les zones résidentielles et à faciliter les déplacements des voyageurs.",
+    descAr: "تساهم الخطوط الحضرية في ربط المناطق السكنية وتسهيل تنقلات المسافرين.",
+    categoryFr: "Desserte urbaine",
+    categoryAr: "النقل الحضري",
+  },
+  {
+    id: "gal-8",
+    src: etucBusArretQuartierAsset.url,
+    titleFr: "Une flotte présente sur le terrain",
+    titleAr: "أسطول حاضر ميدانياً",
+    descFr: "Cette photo illustre la présence des bus de l’E.T.U.C Chlef sur le réseau et leur contact direct avec les usagers.",
+    descAr: "توضح هذه الصورة حضور حافلات المؤسسة عبر الشبكة واتصالها المباشر بالمسافرين.",
+    categoryFr: "Vie du réseau",
+    categoryAr: "يوميات الشبكة",
   },
 ] as const;
