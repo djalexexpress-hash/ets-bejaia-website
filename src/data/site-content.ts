@@ -16,10 +16,10 @@ export const SITE_BRAND = {
   facebookUrl: "https://www.facebook.com/profile.php?id=100037756756840",
   twitterUrl: "https://twitter.com/",
   youtubeUrl: "https://www.youtube.com/",
-  phone: "+213 (0) 27 XX XX XX",
-  email: "contact@etuc-chlef.dz",
-  addressFr: "Zone Industrielle, 02000 Chlef, Algérie",
-  addressAr: "المنطقة الصناعية، 02000 الشلف، الجزائر",
+  phone: "+213 20 64 26 83",
+  email: "etucchlef@gmail.com",
+  addressFr: "Cité des fonctionnaires, bloc C05, Chlef, Algérie, 02000",
+  addressAr: "حي الموظفين، العمارة C05، الشلف، الجزائر، 02000",
   copyrightYear: "2026",
 };
 
